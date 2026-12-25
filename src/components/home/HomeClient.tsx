@@ -39,7 +39,7 @@ const TRUST_BADGES = [
     icon: PackageCheck,
     title: "Quality Checked",
     description:
-      "Every washer, sprayer, tool kit & watch is tested and sealed before dispatch.",
+      "Every washer, sprayer, lounger & watch is tested and sealed before dispatch.",
   },
   {
     icon: Award,

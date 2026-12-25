@@ -16,7 +16,7 @@ const TRENDING_QUERIES = [
   "Flower Claw Clips",
   "Inflatable Sofa",
   "Arabic Watch",
-  "Tool Kit",
+  "Pressure Washer",
 ];
 
 export function SearchModal() {

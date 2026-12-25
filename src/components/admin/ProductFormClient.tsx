@@ -36,7 +36,6 @@ const PRESET_GALLERY_IMAGES = [
   { label: "Inflatable Sofa", src: "/images/prod-inflatable-sofa.jpg" },
   { label: "Flower Claw Clips", src: "/images/prod-flower-clips.jpg" },
   { label: "Arabic Dial Watch", src: "/images/prod-arabic-watch.jpg" },
-  { label: "46-Pc Tool Kit", src: "/images/prod-tool-kit.jpg" },
 ];
 
 function slugify(value: string): string {
@@ -605,7 +604,7 @@ export function ProductFormClient({
                 type="text"
                 value={imageUrlInput}
                 onChange={(e) => setImageUrlInput(e.target.value)}
-                placeholder="Or paste image path/URL (e.g. /images/prod-tool-kit.jpg)"
+                placeholder="Or paste image path/URL (e.g. /images/prod-foam-sprayer.jpg)"
                 className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-obsidian focus:border-crimson-800 focus:bg-white focus:outline-none"
               />
               <button

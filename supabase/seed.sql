@@ -4,7 +4,7 @@
 insert into public.categories (name, slug, subtitle, tag, image_url)
 values
   ('Home & Living', 'home-living', 'Inflatable loungers & practical home comfort upgrades', 'Trending Picks', '/images/prod-inflatable-sofa.jpg'),
-  ('Car & Utility', 'car-utility', '48V cordless washers, snow-foam sprayers & 46-piece socket tool kits', 'Heavy-Duty Utility', '/images/prod-washer-kit.jpg'),
+  ('Car & Utility', 'car-utility', '48V cordless washers & snow-foam car/home sprayers', 'Heavy-Duty Utility', '/images/prod-washer-kit.jpg'),
   ('Hair & Style', 'hair-style', 'Matte black Arabic dial watches & tropical plumeria claw clips', 'Everyday Accessories', '/images/prod-arabic-watch.jpg')
 on conflict (slug) do nothing;
 
@@ -97,20 +97,6 @@ values
     true,
     true,
     '["/images/prod-arabic-watch.jpg", "/images/hero-daily-finds.jpg"]'::jsonb
-  ),
-  (
-    '46-Piece Precision Socket & Tool Kit',
-    'precision-46-piece-tool-kit',
-    'Every household and two-wheeler owner''s go-to 46-piece chrome vanadium socket, ratchet wrench, extension bar, and screwdriver bit kit neatly fitted in a compact hard carry case.',
-    (select id from cat where slug = 'car-utility'),
-    899,
-    1499,
-    18,
-    'TT-TOOL-46-07',
-    array['Car & Utility', 'New Arrival'],
-    true,
-    false,
-    '["/images/prod-tool-kit.jpg", "/images/prod-washer-kit.jpg"]'::jsonb
   )
 on conflict (slug) do nothing;
 
@@ -131,9 +117,7 @@ join (
     ('tropical-flower-claw-clips-3pc', 'Assorted Pastel Trio / 6 Pieces Value', 'TT-CLIP-3PC-04-6PC', 289, 28),
     ('tropical-flower-claw-clips-6pc', 'Full 6-Shade Mix / 6 Pieces Box', 'TT-CLIP-6PC-05-MIX', 289, 36),
     ('matte-black-arabic-dial-watch', 'All Matte Black / Standard (40mm)', 'TT-WATCH-BLK-06-STD', 799, 21),
-    ('matte-black-arabic-dial-watch', 'All Matte Black / With Gift Box', 'TT-WATCH-BLK-06-BOX', 899, 14),
-    ('precision-46-piece-tool-kit', 'Matte Black Case / 46-Piece Complete Set', 'TT-TOOL-46-07-BLK', 899, 19),
-    ('precision-46-piece-tool-kit', 'Crimson Red Case / 46-Piece Complete Set', 'TT-TOOL-46-07-RED', 899, 10)
+    ('matte-black-arabic-dial-watch', 'All Matte Black / With Gift Box', 'TT-WATCH-BLK-06-BOX', 899, 14)
 ) as v(slug, name, sku, price, stock) on p.slug = v.slug
 where not exists (
   select 1 from public.product_variants pv where pv.sku = v.sku
@@ -154,7 +138,7 @@ values (
   '{
     "headline": "Smart Daily Finds,",
     "accentHeadline": "Built For Everyday.",
-    "subheadline": "Shop practical everyday essentials—from ₹499 snow-foam sprayers, 48V car washers, and 46-piece tool kits to inflatable loungers, Arabic dial watches, and flower claw clips.",
+    "subheadline": "Shop practical everyday essentials—from ₹499 snow-foam sprayers and 48V car washers to inflatable loungers, Arabic dial watches, and flower claw clips.",
     "primaryCtaLabel": "Shop All Daily Finds",
     "primaryCtaHref": "/shop",
     "secondaryCtaLabel": "Explore Car & Utility",

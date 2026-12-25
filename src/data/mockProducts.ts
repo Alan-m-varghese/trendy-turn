@@ -18,7 +18,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "auto-home-care",
     title: "Auto & Home Utility",
-    subtitle: "48V cordless washers, snow-foam sprayers & 46-piece socket tool kits",
+    subtitle: "48V cordless washers & snow-foam car/home sprayers",
     tag: "Heavy-Duty Utility",
     image: "/images/prod-washer-kit.jpg",
     href: "/shop?collection=auto-home-care",
@@ -333,53 +333,6 @@ export const MOCK_PRODUCTS: Product[] = [
     ],
     shippingAndReturns:
       "Free shipping across India. Optional crimson gift box available.",
-  },
-  {
-    id: "tt-car-03",
-    slug: "precision-46-piece-tool-kit",
-    name: "46-Piece Precision Socket & Tool Kit",
-    subtitle: "Chrome Vanadium Bike, Car & Home Repair Box",
-    category: "Car & Utility",
-    collection: "auto-home-care",
-    price: 899,
-    compareAtPrice: 1499,
-    badge: "New Arrival",
-    rating: 4.8,
-    reviewCount: 94,
-    inStock: true,
-    isBestSeller: false,
-    isNew: true,
-    popularityScore: 89,
-    createdAt: "2026-11-25",
-    images: [
-      "/images/prod-tool-kit.jpg",
-      "/images/prod-washer-kit.jpg",
-    ],
-    colors: [
-      { name: "Matte Black Case", hex: "#1D1D1F", inStock: true },
-      { name: "Crimson Red Case", hex: "#7A0D09", inStock: true },
-    ],
-    sizes: [{ label: "46-Piece Complete Set", inStock: true }],
-    variantMatrix: [
-      { color: "Matte Black Case", size: "46-Piece Complete Set", stock: 19 },
-      { color: "Crimson Red Case", size: "46-Piece Complete Set", stock: 10 },
-    ],
-    description:
-      "Every household and two-wheeler owner's go-to 46-piece chrome vanadium socket, ratchet wrench, extension bar, and screwdriver bit kit neatly fitted in a compact hard carry case.",
-    editorialNote:
-      "Fits effortlessly under a car seat or inside a bike storage box for instant roadside and home fixes.",
-    details: [
-      "1/4-inch reversible quick-release ratchet handle with soft-grip",
-      "13 metric sockets (4mm to 14mm) + 21 screwdriver & Torx/Allen bits",
-      "Flexible extension bar, sliding T-bar & universal joint adapter",
-      "Drop-forged chrome vanadium steel with rust-resistant finish",
-    ],
-    materialsAndCare: [
-      "Snap each socket back into its labeled slot after use.",
-      "Keep dry to preserve smooth ratchet gear action.",
-    ],
-    shippingAndReturns:
-      "Free pan-India courier delivery on prepaid orders. Inspected and sealed prior to dispatch.",
   },
 ];
 
