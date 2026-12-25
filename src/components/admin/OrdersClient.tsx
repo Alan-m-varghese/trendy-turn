@@ -7,6 +7,7 @@ import {
   Check,
   MapPin,
   Phone,
+  RefreshCw,
   Save,
   Search,
   Truck,
@@ -37,7 +38,13 @@ const COURIER_PARTNERS = [
 
 export function OrdersClient() {
   const searchParams = useSearchParams();
-  const { orders, updateOrderFulfillment } = useAdmin();
+  const {
+    orders,
+    updateOrderFulfillment,
+    refreshData,
+    refreshing,
+    showToast,
+  } = useAdmin();
 
   const initialStatus = searchParams.get("status");
   const initialOrderId = searchParams.get("order");
@@ -116,6 +123,10 @@ export function OrdersClient() {
       });
       setSavedFlag(true);
       setTimeout(() => setSavedFlag(false), 2000);
+      showToast({
+        title: `Order ${selectedOrder.orderNumber} Updated`,
+        description: `Status set to ${editStatus}${editTrackingId.trim() ? ` · Tracking ${editTrackingId.trim()}` : ""}.`,
+      });
     } catch (err) {
       setOrderError(
         err instanceof Error ? err.message : "Failed to update order"
@@ -127,14 +138,27 @@ export function OrdersClient() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-5">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-obsidian sm:text-2xl">
-          Order Management
-        </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Review prepaid UPI &amp; Card orders, update dispatch status, and
-          assign courier tracking IDs.
-        </p>
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div>
+          <h1 className="text-xl font-bold tracking-tight text-obsidian sm:text-2xl">
+            Order Management
+          </h1>
+          <p className="mt-0.5 text-xs text-slate-500">
+            Review prepaid UPI &amp; Card orders, update dispatch status, and
+            assign courier tracking IDs.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => void refreshData()}
+          disabled={refreshing}
+          className="inline-flex items-center justify-center gap-1.5 self-start rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+        >
+          <RefreshCw
+            className={cn("h-3.5 w-3.5", refreshing && "animate-spin")}
+          />
+          {refreshing ? "Syncing..." : "Sync Orders"}
+        </button>
       </div>
 
       {/* Filter Tabs & Search */}
@@ -233,9 +257,27 @@ export function OrdersClient() {
                         : "s"}
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">
-                        {order.paymentMethod}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                          {order.paymentMethod}
+                        </span>
+                        {order.paymentStatus && (
+                          <span
+                            className={cn(
+                              "rounded px-1.5 py-0.5 text-[10px] font-semibold capitalize",
+                              order.paymentStatus === "paid"
+                                ? "bg-emerald-50 text-emerald-700"
+                                : order.paymentStatus === "failed"
+                                  ? "bg-rose-50 text-rose-700"
+                                  : "bg-amber-50 text-amber-800"
+                            )}
+                          >
+                            {order.paymentStatus === "pending"
+                              ? "Unpaid"
+                              : order.paymentStatus}
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="px-4 py-3 font-semibold text-obsidian whitespace-nowrap">
                       {formatCurrency(order.total)}

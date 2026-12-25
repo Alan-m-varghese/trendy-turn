@@ -151,6 +151,7 @@ export async function GET() {
       state: addr.state ?? "",
       pinCode: addr.postalCode ?? "",
       paymentMethod: paymentRef.toUpperCase().includes("CARD") ? "Card" : "UPI",
+      paymentStatus: (row.payment_status ?? "pending") as AdminOrder["paymentStatus"],
       paymentRef,
       items: rawItems.map((it) => ({
         productId: it.product_id ?? "",

@@ -64,6 +64,7 @@ export interface AdminOrder {
   state: string;
   pinCode: string;
   paymentMethod: "UPI" | "Card";
+  paymentStatus?: "pending" | "paid" | "failed" | "refunded";
   paymentRef: string;
   items: AdminOrderItem[];
   subtotal: number;

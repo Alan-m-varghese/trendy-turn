@@ -70,7 +70,7 @@ export async function POST(request: Request) {
       }
 
       for (const item of body.items) {
-        let variantRow: {
+        type ResolvedVariantRow = {
           id: string;
           product_id: string;
           name: string;
@@ -82,7 +82,9 @@ export async function POST(request: Request) {
             base_price: number;
             is_active: boolean;
           } | null;
-        } | null = null;
+        };
+
+        let variantRow: ResolvedVariantRow | null = null;
 
         if (item.variantId && UUID_REGEX.test(item.variantId)) {
           const { data } = await db
@@ -92,18 +94,28 @@ export async function POST(request: Request) {
             )
             .eq("id", item.variantId)
             .maybeSingle();
-          variantRow = data as typeof variantRow;
+          variantRow = (data as unknown as ResolvedVariantRow | null) ?? null;
         } else if (UUID_REGEX.test(item.productId)) {
-          const { data } = await db
+          const { data: prodVariants } = await db
             .from("product_variants")
             .select(
               "id, product_id, name, price, stock_quantity, products (id, title, base_price, is_active)"
             )
-            .eq("product_id", item.productId)
-            .ilike("name", `%${item.color}%`)
-            .limit(1)
-            .maybeSingle();
-          variantRow = data as typeof variantRow;
+            .eq("product_id", item.productId);
+          const list: ResolvedVariantRow[] = Array.isArray(prodVariants)
+            ? (prodVariants as unknown as ResolvedVariantRow[])
+            : [];
+          variantRow =
+            list.find(
+              (v) =>
+                v.name.toLowerCase().includes(item.color.toLowerCase()) &&
+                v.name.toLowerCase().includes(item.size.toLowerCase())
+            ) ??
+            list.find((v) =>
+              v.name.toLowerCase().includes(item.color.toLowerCase())
+            ) ??
+            list[0] ??
+            null;
         } else if (item.slug) {
           const { data: prod } = await db
             .from("products")
@@ -316,7 +328,7 @@ export async function POST(request: Request) {
 
       supabaseOrderId = orderRow.id;
 
-      await admin.from("order_items").insert(
+      const { error: itemsErr } = await admin.from("order_items").insert(
         resolvedItems.map((item) => ({
           order_id: supabaseOrderId,
           product_id: item.productId,
@@ -327,6 +339,14 @@ export async function POST(request: Request) {
           unit_price: item.unitPrice,
         }))
       );
+
+      if (itemsErr) {
+        await admin.from("orders").delete().eq("id", supabaseOrderId);
+        return NextResponse.json(
+          { error: itemsErr.message ?? "Failed to record order items." },
+          { status: 500, headers: rl.headers }
+        );
+      }
     }
 
     // 4. Create Razorpay Order via Razorpay Node SDK
@@ -351,16 +371,27 @@ export async function POST(request: Request) {
       key_secret: getRazorpayKeySecret(),
     });
 
-    const rzpOrder = await razorpay.orders.create({
-      amount: amountPaise,
-      currency: "INR",
-      receipt: orderNumber,
-      notes: {
-        supabase_order_id: supabaseOrderId,
-        order_number: orderNumber,
-        coupon_code: verifiedCouponCode ?? "",
-      },
-    });
+    let rzpOrder: { id: string; amount: number | string; currency: string };
+    try {
+      rzpOrder = await razorpay.orders.create({
+        amount: amountPaise,
+        currency: "INR",
+        receipt: orderNumber,
+        notes: {
+          supabase_order_id: supabaseOrderId,
+          order_number: orderNumber,
+          coupon_code: verifiedCouponCode ?? "",
+        },
+      });
+    } catch (rzpErr) {
+      if (isSupabaseConfigured()) {
+        const admin = createAdminSupabaseClient();
+        if (admin) {
+          await admin.from("orders").delete().eq("id", supabaseOrderId);
+        }
+      }
+      throw rzpErr;
+    }
 
     if (isSupabaseConfigured()) {
       const admin = createAdminSupabaseClient();

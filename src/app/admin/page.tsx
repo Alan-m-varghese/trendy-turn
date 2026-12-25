@@ -23,7 +23,11 @@ export default function AdminOverviewPage() {
   const { products, orders, coupons } = useAdmin();
 
   const metrics = useMemo(() => {
-    const validOrders = orders.filter((o) => o.status !== "Cancelled");
+    const validOrders = orders.filter(
+      (o) =>
+        o.status !== "Cancelled" &&
+        (!o.paymentStatus || o.paymentStatus === "paid")
+    );
     const totalRevenue = validOrders.reduce((sum, o) => sum + o.total, 0);
     const pendingCount = orders.filter((o) => o.status === "Pending").length;
     const activeProducts = products.filter((p) => p.status === "active").length;

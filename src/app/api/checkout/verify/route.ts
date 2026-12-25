@@ -45,9 +45,34 @@ export async function POST(request: Request) {
     const { orderId, razorpay_order_id, razorpay_payment_id, razorpay_signature } =
       parsed.data;
 
-    // Demo fallback when Razorpay keys are not yet configured in .env.local
+    // Demo fallback only allowed in non-production when Razorpay keys are not yet configured
     if (!isRazorpayConfigured()) {
-      if (razorpay_order_id.startsWith("order_demo_")) {
+      if (
+        process.env.NODE_ENV !== "production" &&
+        razorpay_order_id.startsWith("order_demo_")
+      ) {
+        if (isSupabaseConfigured()) {
+          const finalized = await finalizePaidOrder({
+            supabaseOrderId: orderId,
+            razorpayOrderId: razorpay_order_id,
+            razorpayPaymentId: razorpay_payment_id,
+          });
+          if (finalized.ok) {
+            return NextResponse.json(
+              {
+                verified: true,
+                mode: "demo",
+                orderId,
+                orderNumber: finalized.orderNumber,
+                totalAmount: finalized.totalAmount,
+                paymentId: razorpay_payment_id,
+                emailSent: finalized.emailSent,
+              },
+              { headers: rl.headers }
+            );
+          }
+        }
+
         return NextResponse.json(
           {
             verified: true,
