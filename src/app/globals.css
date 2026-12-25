@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  /* Trendy Turn Brand Palette — Derived from Logo */
+  --color-crimson-950: #420503;
+  --color-crimson-900: #5c0805;
+  --color-crimson-800: #7a0d09;
+  --color-crimson-700: #96140f;
+  --color-crimson-600: #b31e18;
+  --color-crimson-100: #f9e6e4;
+  --color-crimson-50: #fdf4f3;
+
+  --color-amber-warm: #c85a17;
+  --color-amber-gold: #b8732a;
+  --color-amber-soft: #f7ece1;
+
+  --color-ivory: #fcf9f7;
+  --color-alabaster: #f5eee9;
+  --color-sand-border: #e6d8d0;
+  --color-obsidian: #18100f;
+  --color-plum-muted: #63514e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-obsidian);
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-obsidian);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #7a0d09;
+    color: #ffffff;
+  }
+}
+
+/* Custom subtle editorial scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5eee9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbb6ae;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7a0d09;
+}
