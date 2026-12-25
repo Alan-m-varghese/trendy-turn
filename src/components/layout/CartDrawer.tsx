@@ -181,7 +181,7 @@ export function CartDrawer() {
           </h3>
           <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-plum-muted">
             Explore our viral daily-life essentials, foam sprayers, watches,
-            flower claw clips, and curated gift hampers.
+            and flower claw clips.
           </p>
           <div className="mt-6">
             <Link href="/shop" onClick={closeCart}>

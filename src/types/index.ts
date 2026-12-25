@@ -1,14 +1,12 @@
 export type ProductCategory =
   | "Home & Living"
   | "Car & Utility"
-  | "Hair & Style"
-  | "Gift Hampers";
+  | "Hair & Style";
 
 export type CollectionSlug =
   | "viral-daily-finds"
   | "auto-home-care"
-  | "accessories-watches"
-  | "curated-hampers";
+  | "accessories-watches";
 
 export interface ProductColor {
   name: string;

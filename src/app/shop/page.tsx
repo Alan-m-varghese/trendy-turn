@@ -21,7 +21,7 @@ export async function generateMetadata({
 
   let title = "Shop All Daily Finds";
   let description =
-    "Browse daily-life gadgets, 48V car & home washers, foam sprayers, inflatable sofas, watches, flower claw clips, and gift hampers across India.";
+    "Browse daily-life gadgets, 48V car & home washers, foam sprayers, inflatable sofas, watches, and flower claw clips across India.";
 
   if (query) {
     title = `Search "${query}"`;

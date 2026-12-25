@@ -16,7 +16,7 @@ const TRENDING_QUERIES = [
   "Flower Claw Clips",
   "Inflatable Sofa",
   "Arabic Watch",
-  "Gift Hamper",
+  "Tool Kit",
 ];
 
 export function SearchModal() {
@@ -77,7 +77,7 @@ export function SearchModal() {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search foam sprayer, claw clips, inflatable sofa, hampers..."
+            placeholder="Search foam sprayer, claw clips, inflatable sofa, watches..."
             className="w-full bg-transparent text-sm text-obsidian placeholder:text-plum-muted focus:outline-none sm:text-base"
           />
           {query && (

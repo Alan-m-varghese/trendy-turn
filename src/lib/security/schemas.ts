@@ -4,7 +4,6 @@ export const productCategorySchema = z.enum([
   "Home & Living",
   "Car & Utility",
   "Hair & Style",
-  "Gift Hampers",
 ]);
 
 export const validateCouponSchema = z.object({

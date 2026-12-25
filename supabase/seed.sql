@@ -5,8 +5,7 @@ insert into public.categories (name, slug, subtitle, tag, image_url)
 values
   ('Home & Living', 'home-living', 'Inflatable loungers & practical home comfort upgrades', 'Trending Picks', '/images/prod-inflatable-sofa.jpg'),
   ('Car & Utility', 'car-utility', '48V cordless washers, snow-foam sprayers & 46-piece socket tool kits', 'Heavy-Duty Utility', '/images/prod-washer-kit.jpg'),
-  ('Hair & Style', 'hair-style', 'Matte black Arabic dial watches & tropical plumeria claw clips', 'Everyday Accessories', '/images/prod-arabic-watch.jpg'),
-  ('Gift Hampers', 'gift-hampers', 'Ready-to-gift boxes for birthdays, anniversaries & festive occasions', 'Gift Ready', '/images/prod-gift-hamper.jpg')
+  ('Hair & Style', 'hair-style', 'Matte black Arabic dial watches & tropical plumeria claw clips', 'Everyday Accessories', '/images/prod-arabic-watch.jpg')
 on conflict (slug) do nothing;
 
 -- Products
@@ -83,7 +82,7 @@ values
     array['Hair & Style', 'Free Shipping'],
     true,
     false,
-    '["/images/prod-flower-clips.jpg", "/images/prod-gift-hamper.jpg"]'::jsonb
+    '["/images/prod-flower-clips.jpg", "/images/hero-daily-finds.jpg"]'::jsonb
   ),
   (
     'Matte Black Arabic Dial Watch',
@@ -112,20 +111,6 @@ values
     true,
     false,
     '["/images/prod-tool-kit.jpg", "/images/prod-washer-kit.jpg"]'::jsonb
-  ),
-  (
-    'Crimson Celebration Gift Hamper',
-    'crimson-celebration-gift-hamper',
-    'Thoughtfully packed inside our signature deep crimson keepsake box tied with satin ribbon—featuring a soy-wax amber jar candle, matte black insulated flask, artisanal treats, and curated daily accessories.',
-    (select id from cat where slug = 'gift-hampers'),
-    999,
-    1599,
-    12,
-    'TT-GIFT-HAMP-08',
-    array['Gift Hampers', 'Best Seller'],
-    true,
-    true,
-    '["/images/prod-gift-hamper.jpg", "/images/hero-daily-finds.jpg"]'::jsonb
   )
 on conflict (slug) do nothing;
 
@@ -148,9 +133,7 @@ join (
     ('matte-black-arabic-dial-watch', 'All Matte Black / Standard (40mm)', 'TT-WATCH-BLK-06-STD', 799, 21),
     ('matte-black-arabic-dial-watch', 'All Matte Black / With Gift Box', 'TT-WATCH-BLK-06-BOX', 899, 14),
     ('precision-46-piece-tool-kit', 'Matte Black Case / 46-Piece Complete Set', 'TT-TOOL-46-07-BLK', 899, 19),
-    ('precision-46-piece-tool-kit', 'Crimson Red Case / 46-Piece Complete Set', 'TT-TOOL-46-07-RED', 899, 10),
-    ('crimson-celebration-gift-hamper', 'Signature Crimson Box / Standard Hamper', 'TT-GIFT-HAMP-08-STD', 999, 15),
-    ('crimson-celebration-gift-hamper', 'Signature Crimson Box / Deluxe (+ Custom Note)', 'TT-GIFT-HAMP-08-DLX', 1199, 11)
+    ('precision-46-piece-tool-kit', 'Crimson Red Case / 46-Piece Complete Set', 'TT-TOOL-46-07-RED', 899, 10)
 ) as v(slug, name, sku, price, stock) on p.slug = v.slug
 where not exists (
   select 1 from public.product_variants pv where pv.sku = v.sku
@@ -171,11 +154,11 @@ values (
   '{
     "headline": "Smart Daily Finds,",
     "accentHeadline": "Built For Everyday.",
-    "subheadline": "Shop practical everyday essentials—from ₹499 snow-foam sprayers, 48V car washers, and 46-piece tool kits to inflatable loungers, Arabic dial watches, flower claw clips, and curated gift hampers.",
+    "subheadline": "Shop practical everyday essentials—from ₹499 snow-foam sprayers, 48V car washers, and 46-piece tool kits to inflatable loungers, Arabic dial watches, and flower claw clips.",
     "primaryCtaLabel": "Shop All Daily Finds",
     "primaryCtaHref": "/shop",
-    "secondaryCtaLabel": "Explore Gift Hampers",
-    "secondaryCtaHref": "/shop?collection=curated-hampers",
+    "secondaryCtaLabel": "Explore Car & Utility",
+    "secondaryCtaHref": "/shop?collection=auto-home-care",
     "backgroundImage": "/images/hero-daily-finds.jpg",
     "updatedAt": "2026-12-12"
   }'::jsonb

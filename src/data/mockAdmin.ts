@@ -142,15 +142,6 @@ export const INITIAL_ADMIN_ORDERS: AdminOrder[] = [
     paymentRef: "UPI/434690118745",
     items: [
       {
-        productId: "tt-gift-01",
-        title: "Crimson Celebration Gift Hamper",
-        variantLabel: "Signature Crimson Box / Deluxe (+ Custom Note)",
-        sku: "TT-CRIM-CELE-08",
-        image: "/images/prod-gift-hamper.jpg",
-        quantity: 1,
-        unitPrice: 999,
-      },
-      {
         productId: "tt-watch-01",
         title: "Matte Black Arabic Dial Watch",
         variantLabel: "All Matte Black / With Gift Box",
@@ -160,14 +151,14 @@ export const INITIAL_ADMIN_ORDERS: AdminOrder[] = [
         unitPrice: 799,
       },
     ],
-    subtotal: 1798,
+    subtotal: 799,
     discount: 0,
     shippingFee: 0,
-    total: 1798,
+    total: 799,
     status: "Shipped",
     courierName: "Blue Dart",
     trackingId: "BD774920184IN",
-    internalNote: "Gift note: Happy Birthday Aarav!",
+    internalNote: "Includes optional watch gift box.",
   },
   {
     id: "ord-1004",
@@ -284,11 +275,11 @@ export const INITIAL_HERO_BANNER: HeroBannerConfig = {
   headline: "Smart Daily Finds,",
   accentHeadline: "Built For Everyday.",
   subheadline:
-    "Shop practical everyday essentials—from ₹499 snow-foam sprayers, 48V car washers, and 46-piece tool kits to inflatable loungers, Arabic dial watches, flower claw clips, and curated gift hampers.",
+    "Shop practical everyday essentials—from ₹499 snow-foam sprayers, 48V car washers, and 46-piece tool kits to inflatable loungers, Arabic dial watches, and flower claw clips.",
   primaryCtaLabel: "Shop All Daily Finds",
   primaryCtaHref: "/shop",
-  secondaryCtaLabel: "Explore Gift Hampers",
-  secondaryCtaHref: "/shop?collection=curated-hampers",
+  secondaryCtaLabel: "Explore Car & Utility",
+  secondaryCtaHref: "/shop?collection=auto-home-care",
   backgroundImage: "/images/hero-daily-finds.jpg",
   updatedAt: "2026-12-12",
 };

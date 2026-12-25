@@ -8,7 +8,6 @@ import { cn, formatCurrency } from "@/lib/utils";
 
 const HERO_IMAGE_OPTIONS = [
   { label: "Daily Finds Flatlay", src: "/images/hero-daily-finds.jpg" },
-  { label: "Gift Hampers Showcase", src: "/images/prod-gift-hamper.jpg" },
   { label: "48V Washer Kit", src: "/images/prod-washer-kit.jpg" },
   { label: "Inflatable Sofa", src: "/images/prod-inflatable-sofa.jpg" },
 ];

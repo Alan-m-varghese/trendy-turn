@@ -370,7 +370,7 @@ export function CheckoutClient() {
             Your Checkout Bag is Empty
           </h1>
           <p className="mt-2 text-sm text-plum-muted">
-            Add daily-life essentials or gift hampers before proceeding to
+            Add daily-life essentials or home utility finds before proceeding to
             checkout.
           </p>
           <div className="mt-7">

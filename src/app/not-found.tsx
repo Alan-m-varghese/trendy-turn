@@ -17,7 +17,7 @@ export default function NotFound() {
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-plum-muted">
         The product or page you&apos;re looking for may have moved or sold out.
-        Browse our latest daily finds and gift hampers below.
+        Browse our latest daily finds and utility essentials below.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link href="/shop">

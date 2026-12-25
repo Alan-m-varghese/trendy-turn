@@ -4,7 +4,6 @@ export const CATEGORIES: ProductCategory[] = [
   "Home & Living",
   "Car & Utility",
   "Hair & Style",
-  "Gift Hampers",
 ];
 
 export const COLLECTIONS: Collection[] = [
@@ -31,14 +30,6 @@ export const COLLECTIONS: Collection[] = [
     tag: "Everyday Accessories",
     image: "/images/prod-arabic-watch.jpg",
     href: "/shop?collection=accessories-watches",
-  },
-  {
-    slug: "curated-hampers",
-    title: "Curated Gift Hampers",
-    subtitle: "Ready-to-gift boxes for birthdays, anniversaries & festive occasions",
-    tag: "Gift Ready",
-    image: "/images/prod-gift-hamper.jpg",
-    href: "/shop?collection=curated-hampers",
   },
 ];
 
@@ -269,7 +260,7 @@ export const MOCK_PRODUCTS: Product[] = [
     createdAt: "2026-12-03",
     images: [
       "/images/prod-flower-clips.jpg",
-      "/images/prod-gift-hamper.jpg",
+      "/images/hero-daily-finds.jpg",
     ],
     colors: [{ name: "Full 6-Shade Mix", hex: "#50B7C1", inStock: true }],
     sizes: [{ label: "6 Pieces Box", inStock: true }],
@@ -279,7 +270,7 @@ export const MOCK_PRODUCTS: Product[] = [
     description:
       "All six signature plumeria shades—Ivory Yellow, Ocean Aqua, Rose Pink, Soft Lavender, Coral Peach, and Buttercup—bundled at ₹289 with zero delivery charges. Ideal for everyday rotation or sharing with friends.",
     editorialNote:
-      "Pairs effortlessly as an add-on inside birthday or bridesmaids gift hampers.",
+      "Pairs effortlessly with everyday ethnic, resort, or casual college outfits.",
     details: [
       "Includes 6 full-size 8cm tropical plumeria claw clips",
       "No delivery charges and no hidden extra fees",
@@ -389,56 +380,6 @@ export const MOCK_PRODUCTS: Product[] = [
     ],
     shippingAndReturns:
       "Free pan-India courier delivery on prepaid orders. Inspected and sealed prior to dispatch.",
-  },
-  {
-    id: "tt-gift-01",
-    slug: "crimson-celebration-gift-hamper",
-    name: "Crimson Celebration Gift Hamper",
-    subtitle: "Curated Candle, Watch/Accessory & Keepsake Box",
-    category: "Gift Hampers",
-    collection: "curated-hampers",
-    price: 999,
-    compareAtPrice: 1599,
-    badge: "Best Seller",
-    rating: 5.0,
-    reviewCount: 87,
-    inStock: true,
-    isBestSeller: true,
-    isNew: true,
-    popularityScore: 94,
-    createdAt: "2026-12-06",
-    images: [
-      "/images/prod-gift-hamper.jpg",
-      "/images/hero-daily-finds.jpg",
-    ],
-    colors: [
-      { name: "Signature Crimson Box", hex: "#7A0D09", inStock: true },
-      { name: "Warm Ivory Ribbon Box", hex: "#EDE2D8", inStock: true },
-    ],
-    sizes: [
-      { label: "Standard Hamper", inStock: true },
-      { label: "Deluxe (+ Custom Note)", inStock: true },
-    ],
-    variantMatrix: [
-      { color: "Signature Crimson Box", size: "Standard Hamper", stock: 15 },
-      { color: "Signature Crimson Box", size: "Deluxe (+ Custom Note)", stock: 11 },
-      { color: "Warm Ivory Ribbon Box", size: "Standard Hamper", stock: 8 },
-      { color: "Warm Ivory Ribbon Box", size: "Deluxe (+ Custom Note)", stock: 6 },
-    ],
-    description:
-      "Thoughtfully packed inside our signature deep crimson keepsake box tied with satin ribbon—featuring a soy-wax amber jar candle, matte black insulated flask, artisanal treats, and curated daily accessories ready for birthdays, anniversaries, or corporate gifting.",
-    editorialNote:
-      "Arrives gift-wrapped in protective outer packaging with a complimentary handwritten message card.",
-    details: [
-      "Reusable rigid crimson & ivory magnetic keepsake box",
-      "Includes scented jar candle, matte flask & curated daily accessories",
-      "Optional complimentary personalized gift card inside",
-    ],
-    materialsAndCare: [
-      "Store chocolates/candles in a cool dry spot prior to gifting.",
-    ],
-    shippingAndReturns:
-      "Free pan-India express shipping. Same-day dispatch for orders placed before 2 PM.",
   },
 ];
 

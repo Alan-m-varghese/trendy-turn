@@ -16,7 +16,7 @@ export const FREE_SHIPPING_THRESHOLD = 499;
 export const PROMO_CODES: Record<string, { discountRate: number; label: string }> = {
   TRENDY15: { discountRate: 0.15, label: "15% Welcome Offer" },
   TURN10: { discountRate: 0.1, label: "10% Store Privilege" },
-  FESTIVE20: { discountRate: 0.2, label: "20% Festive Hamper Deal" },
+  FESTIVE20: { discountRate: 0.2, label: "20% Festive Store Offer" },
 };
 
 /**

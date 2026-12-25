@@ -39,7 +39,7 @@ const TRUST_BADGES = [
     icon: PackageCheck,
     title: "Quality Checked",
     description:
-      "Every washer, sprayer, tool kit, watch & hamper is tested and sealed before dispatch.",
+      "Every washer, sprayer, tool kit & watch is tested and sealed before dispatch.",
   },
   {
     icon: Award,
@@ -174,7 +174,7 @@ export function HomeClient({
           </Link>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {collections.map((col, idx) => (
             <motion.div
               key={col.slug}
@@ -191,7 +191,7 @@ export function HomeClient({
                   src={col.image}
                   alt={col.title}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-crimson-950/90 via-crimson-950/30 to-transparent transition duration-500 group-hover:from-crimson-950/95" />
@@ -281,8 +281,7 @@ export function HomeClient({
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:mt-4 sm:text-base">
               Curated daily utility essentials, car &amp; home gadgets, watches,
-              hair accessories, and ready-to-gift hampers—quality-checked before
-              every dispatch.
+              and hair accessories—quality-checked before every dispatch.
             </p>
             <div className="mt-6 sm:mt-7">
               <Link href="/shop" className="inline-block w-full sm:w-auto">

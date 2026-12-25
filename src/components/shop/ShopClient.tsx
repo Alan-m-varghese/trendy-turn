@@ -371,7 +371,7 @@ export function ShopClient({ products }: { products: Product[] }) {
             </h1>
             <p className="mt-2 max-w-xl text-sm text-plum-muted">
               Curated daily-life gadgets, car &amp; home utility tools, flower
-              claw clips, watches, and ready-to-gift hampers.
+              claw clips, and minimalist watches.
             </p>
           </div>
 

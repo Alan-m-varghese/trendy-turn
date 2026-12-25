@@ -49,7 +49,6 @@ const CATEGORY_TO_COLLECTION: Record<string, CollectionSlug> = {
   "Home & Living": "viral-daily-finds",
   "Car & Utility": "auto-home-care",
   "Hair & Style": "accessories-watches",
-  "Gift Hampers": "curated-hampers",
 };
 
 function mapSupabaseProduct(

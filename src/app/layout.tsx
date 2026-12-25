@@ -21,18 +21,18 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "TRENDY TURN — Online Shoppy | Daily Finds, Utility & Gift Hampers",
+    default: "TRENDY TURN — Online Shoppy | Daily Finds & Home Utility",
     template: "%s | TRENDY TURN",
   },
   description:
-    "Shop smart daily-life essentials, 48V car & home washers, foam sprayers, inflatable sofas, Arabic dial watches, flower claw clips, and curated gift hampers across India.",
+    "Shop smart daily-life essentials, 48V car & home washers, foam sprayers, inflatable sofas, Arabic dial watches, and flower claw clips across India.",
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: "TRENDY TURN",
-    title: "TRENDY TURN — Online Shoppy | Daily Finds, Utility & Gift Hampers",
+    title: "TRENDY TURN — Online Shoppy | Daily Finds & Home Utility",
     description:
-      "Curated daily utility essentials, car & home gadgets, watches, hair accessories, and gift hampers delivered across India.",
+      "Curated daily utility essentials, car & home gadgets, watches, and hair accessories delivered across India.",
     images: [
       {
         url: "/images/hero-daily-finds.jpg",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TRENDY TURN — Online Shoppy",
     description:
-      "Smart daily-life essentials, car & home washers, watches, claw clips & gift hampers across India.",
+      "Smart daily-life essentials, car & home washers, watches & claw clips across India.",
     images: ["/images/hero-daily-finds.jpg"],
   },
 };

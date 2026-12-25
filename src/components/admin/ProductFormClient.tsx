@@ -37,7 +37,6 @@ const PRESET_GALLERY_IMAGES = [
   { label: "Flower Claw Clips", src: "/images/prod-flower-clips.jpg" },
   { label: "Arabic Dial Watch", src: "/images/prod-arabic-watch.jpg" },
   { label: "46-Pc Tool Kit", src: "/images/prod-tool-kit.jpg" },
-  { label: "Gift Hamper", src: "/images/prod-gift-hamper.jpg" },
 ];
 
 function slugify(value: string): string {

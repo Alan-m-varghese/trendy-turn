@@ -27,9 +27,9 @@ export default function TermsPage() {
             1. Editorial Storefront &amp; Availability
           </h2>
           <p className="mt-2">
-            All daily-life gadgets, utility tools, accessories, and curated gift
-            hampers shown on Trendy Turn are offered subject to real-time
-            variant availability reflected on each product page.
+            All daily-life gadgets, utility tools, and lifestyle accessories
+            shown on Trendy Turn are offered subject to real-time variant
+            availability reflected on each product page.
           </p>
         </section>
 

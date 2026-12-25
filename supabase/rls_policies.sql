@@ -28,11 +28,13 @@ grant execute on function private.is_admin() to anon, authenticated;
 drop function if exists public.is_admin();
 
 -- Least-privilege table grants for Supabase Data API roles
-grant usage on schema public to anon, authenticated;
+grant usage on schema public to anon, authenticated, service_role;
 grant select on public.categories, public.products, public.product_variants, public.store_settings, public.coupons to anon;
 grant select, insert, update, delete on public.categories, public.products, public.product_variants, public.store_settings, public.coupons to authenticated;
 grant select, update on public.profiles to authenticated;
 grant select, insert, update, delete on public.orders, public.order_items to authenticated;
+grant select, insert, update, delete on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
 
 -- Ensure RLS is enabled on every table
 alter table public.profiles enable row level security;

@@ -38,7 +38,7 @@ export function Footer() {
                 @trendy_turn_ig
               </a>
               —bringing viral daily-life utility finds, car &amp; home care
-              gadgets, watches, hair accessories, and gift hampers across India.
+              gadgets, watches, and hair accessories across India.
             </p>
 
             {/* Newsletter */}
@@ -47,7 +47,7 @@ export function Footer() {
                 Stay Updated
               </p>
               <p className="mt-1 text-xs text-white/65">
-                Get updates on new daily finds, restocks, and gift hampers.
+                Get updates on new daily finds, restocks, and special offers.
               </p>
 
               {subscribed ? (
