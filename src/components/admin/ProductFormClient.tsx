@@ -7,7 +7,8 @@ import {
   ArrowLeft,
   ArrowRight as ArrowRightIcon,
   Bold,
-  Check,
+  CheckCircle2,
+  ExternalLink,
   Heading2,
   ImagePlus,
   List,
@@ -95,7 +96,7 @@ export function ProductFormClient({
   initialProduct,
 }: ProductFormClientProps) {
   const router = useRouter();
-  const { addProduct, updateProduct } = useAdmin();
+  const { addProduct, updateProduct, showToast } = useAdmin();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const descTextareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -163,7 +164,11 @@ export function ProductFormClient({
     ]
   );
 
-  const [savedNotice, setSavedNotice] = useState(false);
+  const [confirmationModal, setConfirmationModal] = useState<{
+    title: string;
+    slug: string;
+    action: "created" | "updated";
+  } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
@@ -335,11 +340,38 @@ export function ProductFormClient({
     try {
       if (mode === "edit" && initialProduct) {
         await updateProduct(initialProduct.id, payload);
-        setSavedNotice(true);
-        setTimeout(() => setSavedNotice(false), 2200);
+        showToast({
+          title: "Product Updated",
+          description: `"${payload.title}" changes have been saved.`,
+          actionHref: `/product/${payload.slug}`,
+          actionLabel: "View in Storefront",
+        });
+        setConfirmationModal({
+          title: payload.title,
+          slug: payload.slug,
+          action: "updated",
+        });
+        setTimeout(() => {
+          router.push("/admin/products");
+          router.refresh();
+        }, 1200);
       } else {
         const created = await addProduct(payload);
-        router.push(`/admin/products/${created.id}/edit`);
+        showToast({
+          title: "Product Published",
+          description: `"${created.title}" has been added to your catalog.`,
+          actionHref: `/product/${created.slug}`,
+          actionLabel: "View in Storefront",
+        });
+        setConfirmationModal({
+          title: created.title,
+          slug: created.slug,
+          action: "created",
+        });
+        setTimeout(() => {
+          router.push("/admin/products");
+          router.refresh();
+        }, 1200);
       }
     } catch (err) {
       setSubmitError(
@@ -374,11 +406,6 @@ export function ProductFormClient({
         </div>
 
         <div className="flex items-center gap-2.5">
-          {savedNotice && (
-            <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
-              <Check className="h-3.5 w-3.5" /> Saved
-            </span>
-          )}
           <Link
             href="/admin/products"
             className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
@@ -974,7 +1001,8 @@ export function ProductFormClient({
                   Featured Best Seller
                 </p>
                 <p className="text-[10px] text-slate-500">
-                  Showcase in homepage Best Sellers grid
+                  Also pin in Trending Best Sellers (all active items show in
+                  New Arrivals)
                 </p>
               </div>
               <input
@@ -1130,6 +1158,45 @@ export function ProductFormClient({
           </section>
         </div>
       </div>
+
+      {/* Save Confirmation Popup Modal */}
+      {confirmationModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/50 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-2xl">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+              <CheckCircle2 className="h-6 w-6" />
+            </div>
+            <h2 className="mt-4 text-lg font-bold text-obsidian">
+              {confirmationModal.action === "created"
+                ? "Product Published!"
+                : "Product Updated!"}
+            </h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+              <strong>{confirmationModal.title}</strong> has been saved to your
+              catalog. Redirecting you to the product list...
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  router.push("/admin/products");
+                  router.refresh();
+                }}
+                className="rounded-lg bg-crimson-800 px-4 py-2 text-xs font-semibold text-white hover:bg-crimson-900 cursor-pointer"
+              >
+                Go to Product List
+              </button>
+              <Link
+                href={`/product/${confirmationModal.slug}`}
+                target="_blank"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                View Live <ExternalLink className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </form>
   );
 }

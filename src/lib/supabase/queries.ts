@@ -95,6 +95,10 @@ function mapSupabaseProduct(
   const totalStock = variantMatrix.reduce((sum, v) => sum + v.stock, 0);
   const tags = Array.isArray(row.tags) ? row.tags : [];
 
+  const isRecentlyAdded =
+    Date.now() - new Date(row.created_at).getTime() <= 14 * 24 * 60 * 60 * 1000;
+  const isNewProduct = tags.includes("New Arrival") || isRecentlyAdded;
+
   return {
     id: row.id,
     slug: row.slug,
@@ -110,14 +114,14 @@ function mapSupabaseProduct(
       ? "Best Seller"
       : tags.includes("Free Shipping")
         ? "Free Shipping"
-        : tags.includes("New Arrival")
+        : isNewProduct
           ? "New Arrival"
           : undefined,
     rating: 4.9,
     reviewCount: 48,
     inStock: row.is_active && totalStock > 0,
     isBestSeller: row.is_featured,
-    isNew: tags.includes("New Arrival"),
+    isNew: isNewProduct,
     popularityScore: row.is_featured ? 95 : 85,
     createdAt: row.created_at,
     images,

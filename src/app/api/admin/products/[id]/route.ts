@@ -79,14 +79,24 @@ export async function PATCH(
         price: v.priceOverride ?? null,
         stock_quantity: v.stock,
       }));
-      await db.from("product_variants").insert(variantRows);
+      const { error: varErr } = await db
+        .from("product_variants")
+        .insert(variantRows);
+      if (varErr) {
+        return NextResponse.json({ error: varErr.message }, { status: 500 });
+      }
     }
+  }
+
+  if (body.slug) {
+    revalidatePath(`/product/${body.slug}`);
   }
 
   revalidateTag("catalog");
   revalidateTag("products");
   revalidatePath("/");
   revalidatePath("/shop");
+  revalidatePath("/api/products");
   revalidatePath("/sitemap.xml");
 
   return NextResponse.json({ ok: true, id, mode: "supabase" });
@@ -120,6 +130,7 @@ export async function DELETE(
   revalidateTag("products");
   revalidatePath("/");
   revalidatePath("/shop");
+  revalidatePath("/api/products");
   revalidatePath("/sitemap.xml");
 
   return NextResponse.json({ ok: true, id, mode: "supabase" });

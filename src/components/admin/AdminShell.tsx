@@ -4,6 +4,8 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  AlertCircle,
+  CheckCircle2,
   ChevronRight,
   ExternalLink,
   LayoutDashboard,
@@ -32,7 +34,16 @@ const SEGMENT_LABELS: Record<string, string> = {
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { orders, resetDemoStore, dataMode, loading, error } = useAdmin();
+  const {
+    orders,
+    refreshData,
+    refreshing,
+    dataMode,
+    loading,
+    error,
+    toast,
+    dismissToast,
+  } = useAdmin();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -168,15 +179,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="space-y-1 border-t border-slate-200 p-2.5">
           <button
             type="button"
-            onClick={resetDemoStore}
-            title={compact ? "Reset Mock Store" : undefined}
+            onClick={() => void refreshData()}
+            disabled={refreshing}
+            title={compact ? "Sync Live Data" : undefined}
             className={cn(
-              "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-obsidian cursor-pointer",
+              "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-obsidian disabled:opacity-50 cursor-pointer",
               compact && "justify-center px-2"
             )}
           >
-            <RotateCcw className="h-4 w-4 shrink-0" />
-            {!compact && <span>Reset Mock Data</span>}
+            <RotateCcw
+              className={cn("h-4 w-4 shrink-0", refreshing && "animate-spin")}
+            />
+            {!compact && (
+              <span>
+                {dataMode === "supabase" ? "Sync Live Data" : "Reset Mock Data"}
+              </span>
+            )}
           </button>
 
           <Link
@@ -329,6 +347,48 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           )}
         </main>
       </div>
+
+      {/* Global Admin Confirmation Toast */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 right-5 z-50 w-[calc(100vw-2.5rem)] max-w-sm rounded-xl border border-slate-200 bg-white p-4 shadow-xl ring-1 ring-black/5"
+        >
+          <div className="flex items-start gap-3">
+            {toast.tone === "error" ? (
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+            ) : (
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-bold text-obsidian">{toast.title}</p>
+              {toast.description && (
+                <p className="mt-0.5 text-[11px] leading-relaxed text-slate-600">
+                  {toast.description}
+                </p>
+              )}
+              {toast.actionHref && (
+                <Link
+                  href={toast.actionHref}
+                  target="_blank"
+                  className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-crimson-800 hover:underline"
+                >
+                  {toast.actionLabel ?? "View"} <ExternalLink className="h-3 w-3" />
+                </Link>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={dismissToast}
+              aria-label="Dismiss notification"
+              className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-obsidian cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

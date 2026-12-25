@@ -14,7 +14,7 @@ import {
   Tag,
 } from "lucide-react";
 import { useAdmin } from "@/context/AdminContext";
-import { OrderStatusBadge } from "@/components/admin/StatusBadge";
+import { OrderStatusBadge, ProductStatusBadge } from "@/components/admin/StatusBadge";
 import { formatCurrency } from "@/lib/utils";
 
 const LOW_STOCK_THRESHOLD = 10;
@@ -295,6 +295,72 @@ export default function AdminOverviewPage() {
           </div>
         </section>
       </div>
+
+      {/* Latest Catalog Products */}
+      <section className="rounded-xl border border-slate-200 bg-white shadow-2xs">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+          <div>
+            <h2 className="text-sm font-bold text-obsidian">
+              Catalog Products ({products.length})
+            </h2>
+            <p className="text-[11px] text-slate-500">
+              Newest additions and active storefront inventory
+            </p>
+          </div>
+          <Link
+            href="/admin/products"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-crimson-800 hover:underline"
+          >
+            View all products <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="divide-y divide-slate-100">
+          {products.slice(0, 6).map((product) => {
+            const totalStock = product.variants.reduce(
+              (sum, v) => sum + v.stock,
+              0
+            );
+            return (
+              <div
+                key={product.id}
+                className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 hover:bg-slate-50/60"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+                    <Image
+                      src={product.images[0] ?? "/images/brand-logo-emblem.jpg"}
+                      alt={product.title}
+                      fill
+                      sizes="40px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold text-obsidian">
+                      {product.title}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      {product.category} · {formatCurrency(product.basePrice)} ·{" "}
+                      {totalStock} in stock
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <ProductStatusBadge status={product.status} />
+                  <Link
+                    href={`/admin/products/${product.id}/edit`}
+                    className="rounded-md border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-crimson-800 hover:text-crimson-800"
+                  >
+                    Edit
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }

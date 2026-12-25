@@ -15,6 +15,8 @@ import {
 } from "@/types/admin";
 import { ProductCategory } from "@/types";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const auth = await requireAdminSession();
   if (!auth.authorized) {
@@ -185,11 +187,18 @@ export async function GET() {
     ? { ...INITIAL_HERO_BANNER, ...(bannerRow.value as Partial<HeroBannerConfig>) }
     : INITIAL_HERO_BANNER;
 
-  return NextResponse.json({
-    mode: "supabase",
-    products,
-    orders,
-    coupons,
-    heroBanner,
-  });
+  return NextResponse.json(
+    {
+      mode: "supabase",
+      products,
+      orders,
+      coupons,
+      heroBanner,
+    },
+    {
+      headers: {
+        "Cache-Control": "no-store, max-age=0",
+      },
+    }
+  );
 }

@@ -3,14 +3,29 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Edit3, Plus, Search, Trash2 } from "lucide-react";
+import {
+  Edit3,
+  ExternalLink,
+  Plus,
+  RefreshCw,
+  Search,
+  Trash2,
+} from "lucide-react";
 import { useAdmin } from "@/context/AdminContext";
 import { CATEGORIES } from "@/data/mockProducts";
 import { ProductStatusBadge } from "@/components/admin/StatusBadge";
 import { cn, formatCurrency } from "@/lib/utils";
 
 export default function AdminProductsPage() {
-  const { products, toggleProductStatus, deleteProduct } = useAdmin();
+  const {
+    products,
+    toggleProductStatus,
+    deleteProduct,
+    refreshData,
+    refreshing,
+    dataMode,
+    showToast,
+  } = useAdmin();
 
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
@@ -62,16 +77,30 @@ export default function AdminProductsPage() {
             Product Manager
           </h1>
           <p className="mt-0.5 text-xs text-slate-500">
-            {products.length} products in catalog · Toggle Active/Draft status
-            or edit variants &amp; pricing.
+            {products.length} products in{" "}
+            {dataMode === "supabase" ? "live Supabase catalog" : "mock catalog"}{" "}
+            · Toggle Active/Draft status or edit variants &amp; pricing.
           </p>
         </div>
-        <Link
-          href="/admin/products/new"
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-crimson-800 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-crimson-900"
-        >
-          <Plus className="h-4 w-4" /> Add Product
-        </Link>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => void refreshData()}
+            disabled={refreshing}
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+          >
+            <RefreshCw
+              className={cn("h-3.5 w-3.5", refreshing && "animate-spin")}
+            />
+            {refreshing ? "Syncing..." : "Sync Catalog"}
+          </button>
+          <Link
+            href="/admin/products/new"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-crimson-800 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-crimson-900"
+          >
+            <Plus className="h-4 w-4" /> Add Product
+          </Link>
+        </div>
       </div>
 
       {/* Filters Toolbar */}
@@ -241,7 +270,31 @@ export default function AdminProductsPage() {
                             role="switch"
                             aria-checked={product.status === "active"}
                             aria-label={`Toggle ${product.title} status`}
-                            onClick={() => toggleProductStatus(product.id)}
+                            onClick={async () => {
+                              try {
+                                const next =
+                                  product.status === "active"
+                                    ? "draft"
+                                    : "active";
+                                await toggleProductStatus(product.id);
+                                showToast({
+                                  title:
+                                    next === "active"
+                                      ? "Product Published"
+                                      : "Moved to Draft",
+                                  description: `"${product.title}" is now ${next}.`,
+                                });
+                              } catch (err) {
+                                showToast({
+                                  title: "Status Update Failed",
+                                  description:
+                                    err instanceof Error
+                                      ? err.message
+                                      : "Could not update product status.",
+                                  tone: "error",
+                                });
+                              }
+                            }}
                             className={cn(
                               "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer",
                               product.status === "active"
@@ -265,6 +318,16 @@ export default function AdminProductsPage() {
                       <td className="px-4 py-3 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
                           <Link
+                            href={`/product/${product.slug}`}
+                            target="_blank"
+                            aria-label={`View ${product.title} live`}
+                            title="View in Storefront"
+                            className="rounded-md border border-slate-200 p-1.5 text-slate-500 hover:border-crimson-800 hover:text-crimson-800"
+                          >
+                            <ExternalLink className="h-3 w-3" />
+                          </Link>
+
+                          <Link
                             href={`/admin/products/${product.id}/edit`}
                             className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-crimson-800 hover:text-crimson-800"
                           >
@@ -274,9 +337,24 @@ export default function AdminProductsPage() {
                           {confirmDeleteId === product.id ? (
                             <button
                               type="button"
-                              onClick={() => {
-                                deleteProduct(product.id);
-                                setConfirmDeleteId(null);
+                              onClick={async () => {
+                                try {
+                                  await deleteProduct(product.id);
+                                  setConfirmDeleteId(null);
+                                  showToast({
+                                    title: "Product Deleted",
+                                    description: `"${product.title}" was removed from the catalog.`,
+                                  });
+                                } catch (err) {
+                                  showToast({
+                                    title: "Delete Failed",
+                                    description:
+                                      err instanceof Error
+                                        ? err.message
+                                        : "Could not delete product.",
+                                    tone: "error",
+                                  });
+                                }
                               }}
                               className="rounded-md bg-rose-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-rose-700 cursor-pointer"
                             >

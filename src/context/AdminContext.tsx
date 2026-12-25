@@ -22,14 +22,28 @@ import {
   OrderStatus,
 } from "@/types/admin";
 
+export interface AdminToast {
+  id: string;
+  title: string;
+  description?: string;
+  tone?: "success" | "error";
+  actionHref?: string;
+  actionLabel?: string;
+}
+
 interface AdminContextValue {
   products: AdminProduct[];
   orders: AdminOrder[];
   coupons: AdminCoupon[];
   heroBanner: HeroBannerConfig;
   loading: boolean;
+  refreshing: boolean;
   error: string | null;
   dataMode: "supabase" | "mock";
+  toast: AdminToast | null;
+  showToast: (toast: Omit<AdminToast, "id">) => void;
+  dismissToast: () => void;
+  refreshData: () => Promise<void>;
   getProductById: (id: string) => AdminProduct | undefined;
   addProduct: (
     product: Omit<AdminProduct, "id" | "updatedAt">
@@ -69,14 +83,34 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   const [heroBanner, setHeroBanner] =
     useState<HeroBannerConfig>(INITIAL_HERO_BANNER);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dataMode, setDataMode] = useState<"supabase" | "mock">("mock");
+  const [toast, setToast] = useState<AdminToast | null>(null);
 
-  const loadBootstrap = useCallback(async () => {
-    setLoading(true);
+  const showToast = useCallback((next: Omit<AdminToast, "id">) => {
+    const id = String(Date.now());
+    setToast({ ...next, id });
+    setTimeout(() => {
+      setToast((prev) => (prev?.id === id ? null : prev));
+    }, 5000);
+  }, []);
+
+  const dismissToast = useCallback(() => {
+    setToast(null);
+  }, []);
+
+  const loadBootstrap = useCallback(async (opts?: { silent?: boolean }) => {
+    if (opts?.silent) {
+      setRefreshing(true);
+    } else {
+      setLoading(true);
+    }
     setError(null);
     try {
-      const res = await fetch("/api/admin/bootstrap");
+      const res = await fetch("/api/admin/bootstrap", {
+        cache: "no-store",
+      });
       const data = (await res.json()) as {
         mode?: "supabase" | "mock";
         products?: AdminProduct[];
@@ -100,11 +134,16 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       setError("Network error loading admin data.");
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   }, []);
 
   useEffect(() => {
     void loadBootstrap();
+  }, [loadBootstrap]);
+
+  const refreshData = useCallback(async () => {
+    await loadBootstrap({ silent: true });
   }, [loadBootstrap]);
 
   const getProductById = useCallback(
@@ -290,8 +329,13 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       coupons,
       heroBanner,
       loading,
+      refreshing,
       error,
       dataMode,
+      toast,
+      showToast,
+      dismissToast,
+      refreshData,
       getProductById,
       addProduct,
       updateProduct,
@@ -310,8 +354,13 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       coupons,
       heroBanner,
       loading,
+      refreshing,
       error,
       dataMode,
+      toast,
+      showToast,
+      dismissToast,
+      refreshData,
       getProductById,
       addProduct,
       updateProduct,

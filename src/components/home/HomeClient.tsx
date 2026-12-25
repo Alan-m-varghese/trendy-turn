@@ -60,6 +60,12 @@ export function HomeClient({
   collections,
   heroBanner,
 }: HomeClientProps) {
+  const newArrivals = [...products]
+    .sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    )
+    .slice(0, 4);
   const bestSellers = products.filter((p) => p.isBestSeller);
   const carouselRef = useRef<HTMLDivElement>(null);
 
@@ -271,6 +277,35 @@ export function HomeClient({
           </div>
         </div>
       </section>
+
+      {/* 3B. New Arrivals (Newest Active Products Automatically Shown) */}
+      {newArrivals.length > 0 && (
+        <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-crimson-800">
+                Just Dropped
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-obsidian sm:text-4xl">
+                New Arrivals
+              </h2>
+            </div>
+
+            <Link
+              href="/shop?sort=newest"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian transition hover:text-crimson-800"
+            >
+              View All New <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {newArrivals.map((product, index) => (
+              <ProductCard key={product.id} product={product} index={index} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 4. Signature Crimson Story Banner */}
       <section className="bg-crimson-800 text-white">
