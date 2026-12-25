@@ -29,8 +29,8 @@ export default async function AccountPage({
           <p className="mt-2 text-xs leading-relaxed text-plum-muted">
             Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
             <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to <code>.env.local</code>{" "}
-            and run <code>supabase/schema.sql</code> to enable Email/Password,
-            Google OAuth, order history, and saved addresses.
+            and run <code>supabase/schema.sql</code> to enable Email/Password
+            authentication, order history, and saved addresses.
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <Link href="/login">

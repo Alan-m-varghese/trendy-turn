@@ -3,8 +3,11 @@
 -- Safe to run repeatedly (idempotent: drops and recreates all policies).
 -- ============================================================================
 
--- Helper: checks whether the current authenticated user has role = 'admin'
-create or replace function public.is_admin()
+-- Helper: private schema function so it is not exposed via PostgREST RPC
+create schema if not exists private;
+grant usage on schema private to anon, authenticated;
+
+create or replace function private.is_admin()
 returns boolean
 language sql
 stable
@@ -14,10 +17,22 @@ as $$
   select exists (
     select 1
     from public.profiles
-    where id = auth.uid()
+    where id = (select auth.uid())
       and role = 'admin'
   );
 $$;
+
+revoke all on function private.is_admin() from public;
+grant execute on function private.is_admin() to anon, authenticated;
+
+drop function if exists public.is_admin();
+
+-- Least-privilege table grants for Supabase Data API roles
+grant usage on schema public to anon, authenticated;
+grant select on public.categories, public.products, public.product_variants, public.store_settings, public.coupons to anon;
+grant select, insert, update, delete on public.categories, public.products, public.product_variants, public.store_settings, public.coupons to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.orders, public.order_items to authenticated;
 
 -- Ensure RLS is enabled on every table
 alter table public.profiles enable row level security;
@@ -42,18 +57,18 @@ drop policy if exists "profiles_update_own_or_admin" on public.profiles;
 create policy "profiles_select_own_or_admin"
   on public.profiles
   for select
-  using (auth.uid() = id or public.is_admin());
+  using ((select auth.uid()) = id or (select private.is_admin()));
 
 create policy "profiles_update_own_or_admin"
   on public.profiles
   for update
-  using (auth.uid() = id or public.is_admin())
+  using ((select auth.uid()) = id or (select private.is_admin()))
   with check (
-    public.is_admin()
+    (select private.is_admin())
     or (
-      auth.uid() = id
+      (select auth.uid()) = id
       and role = (
-        select p.role from public.profiles p where p.id = auth.uid()
+        select p.role from public.profiles p where p.id = (select auth.uid())
       )
     )
   );
@@ -78,18 +93,18 @@ create policy "categories_select_public"
 create policy "categories_admin_insert"
   on public.categories
   for insert
-  with check (public.is_admin());
+  with check ((select private.is_admin()));
 
 create policy "categories_admin_update"
   on public.categories
   for update
-  using (public.is_admin())
-  with check (public.is_admin());
+  using ((select private.is_admin()))
+  with check ((select private.is_admin()));
 
 create policy "categories_admin_delete"
   on public.categories
   for delete
-  using (public.is_admin());
+  using ((select private.is_admin()));
 
 -- ============================================================================
 -- 3. PRODUCTS
@@ -106,23 +121,23 @@ drop policy if exists "products_admin_delete" on public.products;
 create policy "products_select_active_or_admin"
   on public.products
   for select
-  using (is_active = true or public.is_admin());
+  using (is_active = true or (select private.is_admin()));
 
 create policy "products_admin_insert"
   on public.products
   for insert
-  with check (public.is_admin());
+  with check ((select private.is_admin()));
 
 create policy "products_admin_update"
   on public.products
   for update
-  using (public.is_admin())
-  with check (public.is_admin());
+  using ((select private.is_admin()))
+  with check ((select private.is_admin()));
 
 create policy "products_admin_delete"
   on public.products
   for delete
-  using (public.is_admin());
+  using ((select private.is_admin()));
 
 -- ============================================================================
 -- 4. PRODUCT VARIANTS
@@ -140,7 +155,7 @@ create policy "variants_select_active_or_admin"
   on public.product_variants
   for select
   using (
-    public.is_admin()
+    (select private.is_admin())
     or exists (
       select 1
       from public.products p
@@ -152,18 +167,18 @@ create policy "variants_select_active_or_admin"
 create policy "variants_admin_insert"
   on public.product_variants
   for insert
-  with check (public.is_admin());
+  with check ((select private.is_admin()));
 
 create policy "variants_admin_update"
   on public.product_variants
   for update
-  using (public.is_admin())
-  with check (public.is_admin());
+  using ((select private.is_admin()))
+  with check ((select private.is_admin()));
 
 create policy "variants_admin_delete"
   on public.product_variants
   for delete
-  using (public.is_admin());
+  using ((select private.is_admin()));
 
 -- ============================================================================
 -- 5. COUPONS
@@ -181,7 +196,7 @@ create policy "coupons_select_active_or_admin"
   on public.coupons
   for select
   using (
-    public.is_admin()
+    (select private.is_admin())
     or (
       is_active = true
       and (expires_at is null or expires_at > now())
@@ -191,22 +206,22 @@ create policy "coupons_select_active_or_admin"
 create policy "coupons_admin_insert"
   on public.coupons
   for insert
-  with check (public.is_admin());
+  with check ((select private.is_admin()));
 
 create policy "coupons_admin_update"
   on public.coupons
   for update
-  using (public.is_admin())
-  with check (public.is_admin());
+  using ((select private.is_admin()))
+  with check ((select private.is_admin()));
 
 create policy "coupons_admin_delete"
   on public.coupons
   for delete
-  using (public.is_admin());
+  using ((select private.is_admin()));
 
 -- ============================================================================
 -- 6. ORDERS
---    - Authenticated customers can only SELECT their own orders (user_id = auth.uid())
+--    - Authenticated customers can only SELECT their own orders (user_id = (select auth.uid()))
 --    - Authenticated customers can INSERT orders only for themselves (or service role for guests)
 --    - Only role = 'admin' can UPDATE fulfillment status/tracking or DELETE orders
 -- ============================================================================
@@ -222,28 +237,28 @@ create policy "orders_select_own_or_admin"
   on public.orders
   for select
   using (
-    public.is_admin()
-    or (auth.uid() is not null and auth.uid() = user_id)
+    (select private.is_admin())
+    or ((select auth.uid()) is not null and (select auth.uid()) = user_id)
   );
 
 create policy "orders_insert_own_or_admin"
   on public.orders
   for insert
   with check (
-    public.is_admin()
-    or (auth.uid() is not null and auth.uid() = user_id)
+    (select private.is_admin())
+    or ((select auth.uid()) is not null and (select auth.uid()) = user_id)
   );
 
 create policy "orders_admin_update"
   on public.orders
   for update
-  using (public.is_admin())
-  with check (public.is_admin());
+  using ((select private.is_admin()))
+  with check ((select private.is_admin()));
 
 create policy "orders_admin_delete"
   on public.orders
   for delete
-  using (public.is_admin());
+  using ((select private.is_admin()));
 
 -- ============================================================================
 -- 7. ORDER ITEMS
@@ -262,13 +277,13 @@ create policy "order_items_select_own_or_admin"
   on public.order_items
   for select
   using (
-    public.is_admin()
+    (select private.is_admin())
     or exists (
       select 1
       from public.orders o
       where o.id = order_items.order_id
         and o.user_id is not null
-        and o.user_id = auth.uid()
+        and o.user_id = (select auth.uid())
     )
   );
 
@@ -276,26 +291,26 @@ create policy "order_items_insert_own_or_admin"
   on public.order_items
   for insert
   with check (
-    public.is_admin()
+    (select private.is_admin())
     or exists (
       select 1
       from public.orders o
       where o.id = order_items.order_id
         and o.user_id is not null
-        and o.user_id = auth.uid()
+        and o.user_id = (select auth.uid())
     )
   );
 
 create policy "order_items_admin_update"
   on public.order_items
   for update
-  using (public.is_admin())
-  with check (public.is_admin());
+  using ((select private.is_admin()))
+  with check ((select private.is_admin()));
 
 create policy "order_items_admin_delete"
   on public.order_items
   for delete
-  using (public.is_admin());
+  using ((select private.is_admin()));
 
 -- ============================================================================
 -- 8. STORE SETTINGS (Hero Banner, etc.)
@@ -317,15 +332,15 @@ create policy "store_settings_select_public"
 create policy "store_settings_admin_insert"
   on public.store_settings
   for insert
-  with check (public.is_admin());
+  with check ((select private.is_admin()));
 
 create policy "store_settings_admin_update"
   on public.store_settings
   for update
-  using (public.is_admin())
-  with check (public.is_admin());
+  using ((select private.is_admin()))
+  with check ((select private.is_admin()));
 
 create policy "store_settings_admin_delete"
   on public.store_settings
   for delete
-  using (public.is_admin());
+  using ((select private.is_admin()));

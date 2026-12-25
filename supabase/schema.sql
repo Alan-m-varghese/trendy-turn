@@ -15,7 +15,7 @@ create table if not exists public.profiles (
 
 create index if not exists idx_profiles_role on public.profiles(role);
 
--- Auto-create profile row on user signup (Email/Password or Google OAuth)
+-- Auto-create profile row on user signup (Email/Password)
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -39,8 +39,13 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
 
--- Helper function to check admin role without recursive RLS
-create or replace function public.is_admin()
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+
+-- Helper schema + function to check admin role without recursive RLS or PostgREST RPC exposure
+create schema if not exists private;
+grant usage on schema private to anon, authenticated;
+
+create or replace function private.is_admin()
 returns boolean
 language sql
 stable
@@ -49,9 +54,12 @@ set search_path = public
 as $$
   select exists (
     select 1 from public.profiles
-    where id = auth.uid() and role = 'admin'
+    where id = (select auth.uid()) and role = 'admin'
   );
 $$;
+
+revoke all on function private.is_admin() from public;
+grant execute on function private.is_admin() to anon, authenticated;
 
 -- 2. CATEGORIES
 create table if not exists public.categories (
@@ -161,6 +169,7 @@ create table if not exists public.order_items (
 
 create index if not exists idx_order_items_order_id on public.order_items(order_id);
 create index if not exists idx_order_items_product_id on public.order_items(product_id);
+create index if not exists idx_order_items_variant_id on public.order_items(variant_id);
 
 -- 8. STORE SETTINGS (Hero Banner config, etc.)
 create table if not exists public.store_settings (
@@ -184,60 +193,60 @@ alter table public.store_settings enable row level security;
 
 -- Profiles: users read/update own profile; admins read/update all
 create policy "Users view own profile" on public.profiles
-  for select using (auth.uid() = id or public.is_admin());
+  for select using ((select auth.uid()) = id or (select private.is_admin()));
 
 create policy "Users update own profile" on public.profiles
-  for update using (auth.uid() = id or public.is_admin());
+  for update using ((select auth.uid()) = id or (select private.is_admin()));
 
 -- Categories: public read; admin write
 create policy "Public read categories" on public.categories
   for select using (true);
 
 create policy "Admin manage categories" on public.categories
-  for all using (public.is_admin());
+  for all using ((select private.is_admin()));
 
 -- Products: public read active products; admin full access
 create policy "Public read active products" on public.products
-  for select using (is_active = true or public.is_admin());
+  for select using (is_active = true or (select private.is_admin()));
 
 create policy "Admin manage products" on public.products
-  for all using (public.is_admin());
+  for all using ((select private.is_admin()));
 
 -- Product variants: public read for active products; admin full access
 create policy "Public read variants" on public.product_variants
   for select using (
     exists (
       select 1 from public.products p
-      where p.id = product_variants.product_id and (p.is_active = true or public.is_admin())
+      where p.id = product_variants.product_id and (p.is_active = true or (select private.is_admin()))
     )
   );
 
 create policy "Admin manage variants" on public.product_variants
-  for all using (public.is_admin());
+  for all using ((select private.is_admin()));
 
 -- Coupons: public read active coupons (for validation); admin full access
 create policy "Public read active coupons" on public.coupons
-  for select using (is_active = true or public.is_admin());
+  for select using (is_active = true or (select private.is_admin()));
 
 create policy "Admin manage coupons" on public.coupons
-  for all using (public.is_admin());
+  for all using ((select private.is_admin()));
 
 -- Orders: users view own orders; anyone can create guest/user orders; admin manages all
 create policy "Users view own orders" on public.orders
-  for select using (auth.uid() = user_id or public.is_admin());
+  for select using ((select auth.uid()) = user_id or (select private.is_admin()));
 
 create policy "Authenticated or guest insert orders" on public.orders
-  for insert with check (auth.uid() = user_id or user_id is null);
+  for insert with check ((select auth.uid()) = user_id or user_id is null);
 
 create policy "Admin update orders" on public.orders
-  for update using (public.is_admin());
+  for update using ((select private.is_admin()));
 
 -- Order items: readable if parent order is owned or admin
 create policy "Users view own order items" on public.order_items
   for select using (
     exists (
       select 1 from public.orders o
-      where o.id = order_items.order_id and (o.user_id = auth.uid() or public.is_admin())
+      where o.id = order_items.order_id and (o.user_id = (select auth.uid()) or (select private.is_admin()))
     )
   );
 
@@ -249,4 +258,4 @@ create policy "Public read store settings" on public.store_settings
   for select using (true);
 
 create policy "Admin manage store settings" on public.store_settings
-  for all using (public.is_admin());
+  for all using ((select private.is_admin()));
