@@ -18,11 +18,9 @@ interface ProductCardProps {
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const { addToCart, openCart, toggleWishlist, isWishlisted } = useStore();
   const [justAdded, setJustAdded] = useState(false);
-  const [hovered, setHovered] = useState(false);
 
   const wishlisted = isWishlisted(product.id);
   const primaryImage = product.images[0];
-  const secondaryImage = product.images[1] ?? product.images[0];
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -69,8 +67,6 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.25) }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       className="group flex flex-col"
     >
       <Link
@@ -82,25 +78,8 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           alt={product.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className={cn(
-            "object-cover transition-all duration-700 ease-out",
-            hovered && secondaryImage !== primaryImage
-              ? "scale-105 opacity-0"
-              : "group-hover:scale-105"
-          )}
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        {secondaryImage !== primaryImage && (
-          <Image
-            src={secondaryImage}
-            alt={`${product.name} alternate view`}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className={cn(
-              "object-cover transition-all duration-700 ease-out",
-              hovered ? "scale-105 opacity-100" : "scale-100 opacity-0"
-            )}
-          />
-        )}
 
         {/* Top Badges & Wishlist */}
         <div className="absolute inset-x-3 top-3 z-10 flex items-start justify-between gap-2">
