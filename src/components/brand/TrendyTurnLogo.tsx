@@ -108,10 +108,10 @@ export function TrendyTurnLogo({
       sub: "text-[9px] tracking-[0.18em]",
     },
     md: {
-      box: "h-9 w-9 rounded-lg",
-      mark: "h-5.5 w-5.5",
-      title: "text-[17px] tracking-[0.03em]",
-      sub: "text-[9.5px] tracking-[0.2em]",
+      box: "h-8 w-8 rounded-lg sm:h-9 sm:w-9",
+      mark: "h-4.5 w-4.5 sm:h-5.5 sm:w-5.5",
+      title: "text-[13px] tracking-[0.02em] sm:text-[17px] sm:tracking-[0.03em]",
+      sub: "text-[9px] tracking-[0.18em] sm:text-[9.5px] sm:tracking-[0.2em]",
     },
     lg: {
       box: "h-12 w-12 rounded-xl",
@@ -124,7 +124,7 @@ export function TrendyTurnLogo({
   return (
     <div
       className={cn(
-        "inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap select-none",
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap select-none sm:gap-2.5",
         className
       )}
     >
@@ -140,7 +140,7 @@ export function TrendyTurnLogo({
       <div className="flex flex-col leading-none">
         <span
           className={cn(
-            "inline-flex items-baseline gap-1.5 font-sans uppercase",
+            "inline-flex items-baseline gap-1 font-sans uppercase sm:gap-1.5",
             dimensions.title
           )}
         >
