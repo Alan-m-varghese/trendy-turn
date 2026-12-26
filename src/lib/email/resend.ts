@@ -1,5 +1,12 @@
+import nodemailer from "nodemailer";
 import { Resend } from "resend";
-import { getResendFromEmail, isResendConfigured } from "@/lib/supabase/config";
+import {
+  getGmailAppPassword,
+  getGmailUser,
+  getResendFromEmail,
+  isGmailSmtpConfigured,
+  isResendConfigured,
+} from "@/lib/supabase/config";
 import { formatCurrency } from "@/lib/utils";
 
 interface EmailOrderItem {
@@ -27,6 +34,58 @@ function escapeHtml(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
+async function deliverTransactionalEmail(params: {
+  to: string;
+  subject: string;
+  html: string;
+}): Promise<{ sent: boolean; skipped?: boolean; error?: string }> {
+  if (!params.to) {
+    return { sent: false, skipped: true };
+  }
+
+  try {
+    if (isGmailSmtpConfigured()) {
+      const gmailUser = getGmailUser();
+      const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: {
+          user: gmailUser,
+          pass: getGmailAppPassword(),
+        },
+      });
+
+      await transporter.sendMail({
+        from: `"Trendy Turn" <${gmailUser}>`,
+        to: params.to,
+        subject: params.subject,
+        html: params.html,
+      });
+      return { sent: true };
+    }
+
+    if (isResendConfigured()) {
+      const resend = new Resend(process.env.RESEND_API_KEY);
+      const { error } = await resend.emails.send({
+        from: getResendFromEmail(),
+        to: params.to,
+        subject: params.subject,
+        html: params.html,
+      });
+      if (error) {
+        return { sent: false, error: error.message };
+      }
+      return { sent: true };
+    }
+
+    return { sent: false, skipped: true };
+  } catch (err) {
+    return {
+      sent: false,
+      error: err instanceof Error ? err.message : "Email delivery error",
+    };
+  }
+}
+
 export async function sendOrderConfirmationEmail(params: {
   to: string;
   customerName: string;
@@ -38,12 +97,11 @@ export async function sendOrderConfirmationEmail(params: {
   total: number;
   shippingAddress: ShippingAddressPayload;
 }): Promise<{ sent: boolean; skipped?: boolean; error?: string }> {
-  if (!isResendConfigured() || !params.to) {
+  if ((!isGmailSmtpConfigured() && !isResendConfigured()) || !params.to) {
     return { sent: false, skipped: true };
   }
 
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
     const rowsHtml = params.items
       .map(
         (item) => `
@@ -116,17 +174,11 @@ export async function sendOrderConfirmationEmail(params: {
       </div>
     `;
 
-    const { error } = await resend.emails.send({
-      from: getResendFromEmail(),
+    return deliverTransactionalEmail({
       to: params.to,
       subject: `Order Confirmed (${params.orderNumber}) — Trendy Turn`,
       html,
     });
-
-    if (error) {
-      return { sent: false, error: error.message };
-    }
-    return { sent: true };
   } catch (err) {
     return {
       sent: false,
@@ -143,12 +195,11 @@ export async function sendShippingNotificationEmail(params: {
   trackingId: string;
   shippingAddress: ShippingAddressPayload;
 }): Promise<{ sent: boolean; skipped?: boolean; error?: string }> {
-  if (!isResendConfigured() || !params.to) {
+  if ((!isGmailSmtpConfigured() && !isResendConfigured()) || !params.to) {
     return { sent: false, skipped: true };
   }
 
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
     const addr = params.shippingAddress;
     const addrText = [
       addr.address,
@@ -188,17 +239,11 @@ export async function sendShippingNotificationEmail(params: {
       </div>
     `;
 
-    const { error } = await resend.emails.send({
-      from: getResendFromEmail(),
+    return deliverTransactionalEmail({
       to: params.to,
       subject: `Shipped: ${params.orderNumber} via ${params.courierName || "Courier"} — Trendy Turn`,
       html,
     });
-
-    if (error) {
-      return { sent: false, error: error.message };
-    }
-    return { sent: true };
   } catch (err) {
     return {
       sent: false,

@@ -61,6 +61,25 @@ export function isRazorpayConfigured(): boolean {
   );
 }
 
+export function getGmailUser(): string {
+  return (process.env.GMAIL_USER ?? "").trim();
+}
+
+export function getGmailAppPassword(): string {
+  return (process.env.GMAIL_APP_PASSWORD ?? "").replace(/\s+/g, "");
+}
+
+export function isGmailSmtpConfigured(): boolean {
+  const user = getGmailUser();
+  const pass = getGmailAppPassword();
+  return (
+    Boolean(user) &&
+    Boolean(pass) &&
+    !user.includes("your-gmail") &&
+    !pass.includes("your_16_char")
+  );
+}
+
 export function isResendConfigured(): boolean {
   const apiKey = process.env.RESEND_API_KEY ?? "";
   return Boolean(apiKey) && !apiKey.includes("your_resend_api_key");
