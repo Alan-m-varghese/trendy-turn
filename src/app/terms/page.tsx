@@ -2,10 +2,12 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { BUSINESS_INFO } from "@/lib/business";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | TRENDY TURN — Online Shoppy",
-  description: "Terms and conditions governing use of the Trendy Turn storefront.",
+  title: "Terms & Conditions | TRENDY TURN — Online Shoppy",
+  description:
+    "Terms and conditions governing purchases and use of the Trendy Turn storefront in India.",
 };
 
 export default function TermsPage() {
@@ -15,43 +17,94 @@ export default function TermsPage() {
         Legal Documentation
       </p>
       <h1 className="mt-2 font-serif text-4xl font-semibold text-obsidian">
-        Terms of Service
+        Terms &amp; Conditions
       </h1>
       <p className="mt-2 text-xs text-plum-muted">
-        Last updated: December 2026 · Trendy Turn (Online Shoppy)
+        Last updated: December 2026 · {BUSINESS_INFO.tradeName}
       </p>
 
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-plum-muted">
         <section>
           <h2 className="font-serif text-xl font-semibold text-obsidian">
-            1. Editorial Storefront &amp; Availability
+            1. Acceptance &amp; Storefront Scope
           </h2>
           <p className="mt-2">
-            All daily-life gadgets, utility tools, and lifestyle accessories
-            shown on Trendy Turn are offered subject to real-time variant
-            availability reflected on each product page.
+            By accessing or purchasing from Trendy Turn (Online Shoppy), you
+            agree to be bound by these Terms &amp; Conditions as well as our{" "}
+            <Link
+              href="/privacy-policy"
+              className="text-crimson-800 hover:underline"
+            >
+              Privacy Policy
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/refund-shipping-policy"
+              className="text-crimson-800 hover:underline"
+            >
+              Refund &amp; Shipping Policy
+            </Link>
+            . All products listed are subject to live stock availability.
           </p>
         </section>
 
         <section>
           <h2 className="font-serif text-xl font-semibold text-obsidian">
-            2. Pricing &amp; Privilege Codes
+            2. Pricing, GST &amp; Prepaid Orders
           </h2>
           <p className="mt-2">
-            Prices are displayed in Indian Rupees (INR ₹) and are inclusive of
-            applicable GST. Promotional privilege codes (such as welcome offers)
-            apply exclusively to eligible full-price and curated items prior to
-            order confirmation.
+            All product prices are listed in Indian Rupees (INR ₹) and are
+            inclusive of applicable GST. Orders are confirmed only upon
+            successful prepaid payment authorization via Razorpay (UPI,
+            NetBanking, or Debit/Credit Cards). Cash on Delivery (COD) is not
+            offered.
           </p>
         </section>
 
         <section>
           <h2 className="font-serif text-xl font-semibold text-obsidian">
-            3. Intellectual Property
+            3. Order Acceptance &amp; Accuracy of Information
           </h2>
           <p className="mt-2">
-            The Trendy Turn emblem, wordmark, photography, and editorial copy
-            remain the exclusive property of Trendy Turn · Online Shoppy.
+            Customers must provide accurate delivery addresses, PIN codes, and
+            active mobile numbers at checkout. Trendy Turn reserves the right to
+            cancel and refund an order in full if stock becomes unavailable,
+            pricing errors occur, or a pin code is unserviceable.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-serif text-xl font-semibold text-obsidian">
+            4. Intellectual Property
+          </h2>
+          <p className="mt-2">
+            The Trendy Turn emblem, wordmark, product copy, and site design
+            remain the property of {BUSINESS_INFO.tradeName} and may not be
+            reproduced without permission.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-serif text-xl font-semibold text-obsidian">
+            5. Governing Law &amp; Grievance Contact
+          </h2>
+          <p className="mt-2">
+            These terms are governed by the laws of India. For disputes,
+            cancellations, or support requests, contact{" "}
+            <a
+              href={`mailto:${BUSINESS_INFO.supportEmail}`}
+              className="font-semibold text-crimson-800 hover:underline"
+            >
+              {BUSINESS_INFO.supportEmail}
+            </a>{" "}
+            or visit our{" "}
+            <Link
+              href="/contact"
+              className="font-semibold text-crimson-800 hover:underline"
+            >
+              Contact Us
+            </Link>{" "}
+            page.
           </p>
         </section>
       </div>

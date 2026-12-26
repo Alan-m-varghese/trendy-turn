@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { TrendyTurnLogo } from "@/components/brand/TrendyTurnLogo";
+import { BUSINESS_INFO } from "@/lib/business";
 import { CATEGORIES, COLLECTIONS } from "@/data/mockProducts";
 
 export function Footer() {
@@ -129,9 +130,25 @@ export function Footer() {
 
             <div className="col-span-2 sm:col-span-1">
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
-                Legal &amp; Care
+                Policies &amp; Support
               </h3>
-              <ul className="mt-4 space-y-3 text-sm">
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <Link
+                    href="/about"
+                    className="text-white/85 transition hover:text-white"
+                  >
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/contact"
+                    className="text-white/85 transition hover:text-white"
+                  >
+                    Contact Us
+                  </Link>
+                </li>
                 <li>
                   <Link
                     href="/privacy-policy"
@@ -145,34 +162,34 @@ export function Footer() {
                     href="/terms"
                     className="text-white/85 transition hover:text-white"
                   >
-                    Terms of Service
+                    Terms &amp; Conditions
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/refund-shipping-policy"
+                    href="/refund-shipping-policy#shipping"
                     className="text-white/85 transition hover:text-white"
                   >
-                    Refund &amp; Shipping Policy
+                    Shipping Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/refund-shipping-policy#refund"
+                    className="text-white/85 transition hover:text-white"
+                  >
+                    Cancellation &amp; Refund Policy
                   </Link>
                 </li>
                 <li>
                   <a
-                    href="https://www.instagram.com/trendy_turn_ig/"
+                    href={BUSINESS_INFO.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-white/85 transition hover:text-white"
                   >
-                    Instagram (@trendy_turn_ig)
+                    Instagram ({BUSINESS_INFO.instagramHandle})
                   </a>
-                </li>
-                <li>
-                  <Link
-                    href="/checkout"
-                    className="text-white/85 transition hover:text-white"
-                  >
-                    Checkout
-                  </Link>
                 </li>
               </ul>
             </div>
@@ -182,10 +199,18 @@ export function Footer() {
         {/* Bottom Legal Bar */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-8 text-xs text-white/60 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} Trendy Turn · Online Shoppy. All rights
-            reserved.
+            © {new Date().getFullYear()} {BUSINESS_INFO.tradeName}. Support:{" "}
+            <a
+              href={`mailto:${BUSINESS_INFO.supportEmail}`}
+              className="underline decoration-white/35 hover:text-white"
+            >
+              {BUSINESS_INFO.supportEmail}
+            </a>
           </p>
           <div className="flex flex-wrap items-center gap-5">
+            <Link href="/contact" className="transition hover:text-white">
+              Contact Us
+            </Link>
             <Link
               href="/privacy-policy"
               className="transition hover:text-white"
@@ -193,13 +218,13 @@ export function Footer() {
               Privacy Policy
             </Link>
             <Link href="/terms" className="transition hover:text-white">
-              Terms
+              Terms &amp; Conditions
             </Link>
             <Link
               href="/refund-shipping-policy"
               className="transition hover:text-white"
             >
-              Refund &amp; Shipping Policy
+              Refund &amp; Shipping
             </Link>
           </div>
         </div>
