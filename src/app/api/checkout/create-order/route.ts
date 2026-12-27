@@ -276,10 +276,8 @@ export async function POST(request: Request) {
     }
 
     const afterDiscount = Math.max(0, subtotal - discountAmount);
-    const baseShipping =
+    const shippingFee =
       afterDiscount === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : 49;
-    const priorityUpgrade = body.deliveryMethod === "priority" ? 149 : 0;
-    const shippingFee = baseShipping + priorityUpgrade;
     const totalInr = Math.max(1, Math.round((afterDiscount + shippingFee) * 100) / 100);
     const amountPaise = Math.round(totalInr * 100);
     const orderNumber = `TT-IN-${Math.floor(100000 + Math.random() * 900000)}`;

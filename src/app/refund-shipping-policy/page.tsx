@@ -48,15 +48,15 @@ export default function RefundShippingPolicyPage() {
             </li>
             <li>
               <strong className="text-obsidian">Delivery Timeline:</strong>{" "}
-              Estimated delivery across India is{" "}
-              <strong className="text-obsidian">2–7 business days</strong> from
+              Standard delivery across India takes{" "}
+              <strong className="text-obsidian">5–7 business days</strong> from
               dispatch, depending on destination pin code and courier serviceability.
             </li>
             <li>
               <strong className="text-obsidian">Shipping Charges:</strong> Free
               pan-India shipping on orders of ₹499 or more (plus select products
               marked Free Shipping). Orders under ₹499 carry a flat ₹49 shipping
-              fee. Optional priority dispatch is ₹149.
+              fee.
             </li>
             <li>
               <strong className="text-obsidian">Tracking:</strong> Courier name

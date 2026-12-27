@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   CreditCard,
   Lock,
-  ShieldCheck,
   ShoppingBag,
   Smartphone,
   Tag,
@@ -17,7 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useStore } from "@/context/StoreContext";
-import { cn, formatCurrency } from "@/lib/utils";
+import { formatCurrency } from "@/lib/utils";
 
 const INDIAN_STATES = [
   "Maharashtra",
@@ -100,9 +99,6 @@ export function CheckoutClient() {
   const [verifyingPayment, setVerifyingPayment] = useState(false);
   const [orderError, setOrderError] = useState<string | null>(null);
   const [razorpayLoaded, setRazorpayLoaded] = useState(false);
-  const [deliveryMethod, setDeliveryMethod] = useState<"standard" | "priority">(
-    "standard"
-  );
   const [orderPlaced, setOrderPlaced] = useState<{
     orderNumber: string;
     paymentId: string;
@@ -123,9 +119,7 @@ export function CheckoutClient() {
     country: "India",
   });
 
-  const priorityUpgradeCost = deliveryMethod === "priority" ? 149 : 0;
-  const finalShipping =
-    cart.length === 0 ? 0 : shippingCost + priorityUpgradeCost;
+  const finalShipping = cart.length === 0 ? 0 : shippingCost;
   const finalTotal = Math.max(0, subtotal - discountAmount + finalShipping);
 
   const handlePromo = async (e: React.FormEvent) => {
@@ -211,7 +205,7 @@ export function CheckoutClient() {
             postalCode: form.postalCode,
             country: form.country,
           },
-          deliveryMethod,
+          deliveryMethod: "standard",
           couponCode: appliedPromo?.code ?? null,
           items: cart.map((item) => ({
             productId: item.productId,
@@ -582,51 +576,18 @@ export function CheckoutClient() {
               <h2 className="font-serif text-2xl font-semibold text-obsidian">
                 2. Pan-India Courier Delivery
               </h2>
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod("standard")}
-                  className={cn(
-                    "flex items-start gap-3 rounded-2xl border p-4 text-left transition cursor-pointer",
-                    deliveryMethod === "standard"
-                      ? "border-crimson-800 bg-crimson-50/70 ring-1 ring-crimson-800"
-                      : "border-sand-border bg-alabaster/40 hover:border-obsidian/40"
-                  )}
-                >
-                  <Truck className="mt-0.5 h-4 w-4 text-crimson-800 shrink-0" />
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-obsidian">
-                      Express Pan-India (2–4 Days)
-                    </p>
-                    <p className="mt-1 text-xs text-plum-muted">
-                      {shippingCost === 0
-                        ? "Complimentary (Order over ₹499)"
-                        : formatCurrency(shippingCost)}
-                    </p>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMethod("priority")}
-                  className={cn(
-                    "flex items-start gap-3 rounded-2xl border p-4 text-left transition cursor-pointer",
-                    deliveryMethod === "priority"
-                      ? "border-crimson-800 bg-crimson-50/70 ring-1 ring-crimson-800"
-                      : "border-sand-border bg-alabaster/40 hover:border-obsidian/40"
-                  )}
-                >
-                  <ShieldCheck className="mt-0.5 h-4 w-4 text-crimson-800 shrink-0" />
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-obsidian">
-                      Metro Next-Day Air Courier
-                    </p>
-                    <p className="mt-1 text-xs text-plum-muted">
-                      +{formatCurrency(149)} Insured Priority (Mumbai / Delhi /
-                      BLR)
-                    </p>
-                  </div>
-                </button>
+              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-crimson-800/30 bg-crimson-50/50 p-4">
+                <Truck className="mt-0.5 h-4 w-4 shrink-0 text-crimson-800" />
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-obsidian">
+                    Standard Delivery (5–7 Days)
+                  </p>
+                  <p className="mt-1 text-xs text-plum-muted">
+                    {shippingCost === 0
+                      ? "Complimentary Pan-India Shipping (Order over ₹499)"
+                      : `${formatCurrency(shippingCost)} flat shipping · Free on orders ₹499+`}
+                  </p>
+                </div>
               </div>
             </section>
 
