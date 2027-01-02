@@ -47,7 +47,7 @@ interface SupabaseProductRow {
 
 const CATEGORY_TO_COLLECTION: Record<string, CollectionSlug> = {
   "Home & Living": "viral-daily-finds",
-  "Car & Utility": "auto-home-care",
+  "Tool & Utility": "auto-home-care",
   "Hair & Style": "accessories-watches",
 };
 
@@ -56,7 +56,7 @@ function mapSupabaseProduct(
   imageWidth = 800
 ): Product {
   const categoryName = (row.categories?.name ??
-    "Car & Utility") as ProductCategory;
+    "Tool & Utility") as ProductCategory;
   const rawImages = Array.isArray(row.images)
     ? row.images.filter((v): v is string => typeof v === "string")
     : [];

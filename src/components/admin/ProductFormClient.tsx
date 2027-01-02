@@ -110,7 +110,7 @@ export function ProductFormClient({
   );
   const [descTab, setDescTab] = useState<"write" | "preview">("write");
   const [category, setCategory] = useState<ProductCategory>(
-    initialProduct?.category ?? "Car & Utility"
+    initialProduct?.category ?? "Tool & Utility"
   );
   const [tags, setTags] = useState<string[]>(initialProduct?.tags ?? []);
   const [tagInput, setTagInput] = useState("");

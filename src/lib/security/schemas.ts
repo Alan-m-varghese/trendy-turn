@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const productCategorySchema = z.enum([
   "Home & Living",
-  "Car & Utility",
+  "Tool & Utility",
   "Hair & Style",
 ]);
 

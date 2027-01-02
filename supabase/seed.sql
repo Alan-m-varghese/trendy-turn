@@ -4,7 +4,7 @@
 insert into public.categories (name, slug, subtitle, tag, image_url)
 values
   ('Home & Living', 'home-living', 'Inflatable loungers & practical home comfort upgrades', 'Trending Picks', '/images/cat-home-living.jpg'),
-  ('Car & Utility', 'car-utility', '48V cordless washers & snow-foam car/home sprayers', 'Heavy-Duty Utility', '/images/prod-washer-kit.jpg'),
+  ('Tool & Utility', 'car-utility', '48V cordless washers & snow-foam car/home sprayers', 'Heavy-Duty Utility', '/images/cat-tool-utility.jpg'),
   ('Hair & Style', 'hair-style', 'Matte black Arabic dial watches & tropical plumeria claw clips', 'Everyday Accessories', '/images/prod-arabic-watch.jpg')
 on conflict (slug) do nothing;
 
@@ -37,7 +37,7 @@ values
     799,
     18,
     'TT-FOAM-2L-02',
-    array['Car & Utility', 'Free Shipping', 'Best Seller'],
+    array['Tool & Utility', 'Free Shipping', 'Best Seller'],
     true,
     true,
     '["/images/prod-foam-sprayer.jpg", "/images/prod-washer-kit.jpg"]'::jsonb
@@ -51,7 +51,7 @@ values
     2799,
     18,
     'TT-WASHER-48V-03',
-    array['Car & Utility', 'Best Seller'],
+    array['Tool & Utility', 'Best Seller'],
     true,
     true,
     '["/images/prod-washer-kit.jpg", "/images/prod-foam-sprayer.jpg"]'::jsonb
@@ -141,7 +141,7 @@ values (
     "subheadline": "Shop practical everyday essentials—from ₹499 snow-foam sprayers and 48V car washers to inflatable loungers, Arabic dial watches, and flower claw clips.",
     "primaryCtaLabel": "Shop All Daily Finds",
     "primaryCtaHref": "/shop",
-    "secondaryCtaLabel": "Explore Car & Utility",
+    "secondaryCtaLabel": "Explore Tool & Utility",
     "secondaryCtaHref": "/shop?collection=auto-home-care",
     "backgroundImage": "/images/hero-daily-finds.jpg",
     "updatedAt": "2026-12-12"

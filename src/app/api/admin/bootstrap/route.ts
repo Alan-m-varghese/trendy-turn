@@ -78,7 +78,7 @@ export async function GET() {
 
   const products: AdminProduct[] = (productRows ?? []).map((row) => {
     const rawCat = row.categories as unknown as { name?: string } | null;
-    const category = (rawCat?.name ?? "Car & Utility") as ProductCategory;
+    const category = (rawCat?.name ?? "Tool & Utility") as ProductCategory;
     const rawVariants = Array.isArray(row.product_variants)
       ? row.product_variants
       : [];

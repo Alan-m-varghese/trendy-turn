@@ -33,7 +33,7 @@ export const INITIAL_ADMIN_PRODUCTS: AdminProduct[] = MOCK_PRODUCTS.map(
       status: p.inStock ? "active" : "draft",
       basePrice: p.price,
       compareAtPrice: p.compareAtPrice,
-      gstPercent: p.category === "Car & Utility" ? 18 : 12,
+      gstPercent: p.category === "Tool & Utility" ? 18 : 12,
       images: p.images,
       optionGroups: [
         { name: "Color", values: colorValues },
@@ -278,7 +278,7 @@ export const INITIAL_HERO_BANNER: HeroBannerConfig = {
     "Shop practical everyday essentials—from ₹499 snow-foam sprayers and 48V car washers to inflatable loungers, Arabic dial watches, and flower claw clips.",
   primaryCtaLabel: "Shop All Daily Finds",
   primaryCtaHref: "/shop",
-  secondaryCtaLabel: "Explore Car & Utility",
+  secondaryCtaLabel: "Explore Tool & Utility",
   secondaryCtaHref: "/shop?collection=auto-home-care",
   backgroundImage: "/images/hero-daily-finds.jpg",
   updatedAt: "2026-12-12",

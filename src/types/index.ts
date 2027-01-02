@@ -1,6 +1,6 @@
 export type ProductCategory =
   | "Home & Living"
-  | "Car & Utility"
+  | "Tool & Utility"
   | "Hair & Style";
 
 export type CollectionSlug =

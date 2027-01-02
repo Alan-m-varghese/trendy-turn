@@ -2,7 +2,7 @@ import { Collection, Product, ProductCategory, Testimonial } from "@/types";
 
 export const CATEGORIES: ProductCategory[] = [
   "Home & Living",
-  "Car & Utility",
+  "Tool & Utility",
   "Hair & Style",
 ];
 
@@ -17,10 +17,10 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     slug: "auto-home-care",
-    title: "Auto & Home Utility",
+    title: "Tool & Utility",
     subtitle: "48V cordless washers & snow-foam car/home sprayers",
     tag: "Heavy-Duty Utility",
-    image: "/images/prod-washer-kit.jpg",
+    image: "/images/cat-tool-utility.jpg",
     href: "/shop?collection=auto-home-care",
   },
   {
@@ -94,7 +94,7 @@ export const MOCK_PRODUCTS: Product[] = [
     slug: "manual-pressure-foam-sprayer",
     name: "Foam Spray Washer Bottle (2L)",
     subtitle: "Thick Snow-Foam Pump Sprayer",
-    category: "Car & Utility",
+    category: "Tool & Utility",
     collection: "viral-daily-finds",
     price: 499,
     compareAtPrice: 799,
@@ -146,7 +146,7 @@ export const MOCK_PRODUCTS: Product[] = [
     slug: "cordless-48v-pressure-washer-kit",
     name: "48V Cordless Pressure Washer Kit",
     subtitle: "Dual-Battery Portable Car & Home Washer",
-    category: "Car & Utility",
+    category: "Tool & Utility",
     collection: "auto-home-care",
     price: 1899,
     compareAtPrice: 2799,
