@@ -12,7 +12,7 @@ export const COLLECTIONS: Collection[] = [
     title: "Viral Daily Finds",
     subtitle: "Customer favorites—inflatable loungers, foam sprayers & everyday upgrades",
     tag: "Trending Picks",
-    image: "/images/prod-inflatable-sofa.jpg",
+    image: "/images/cat-home-living.jpg",
     href: "/shop?collection=viral-daily-finds",
   },
   {

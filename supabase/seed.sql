@@ -3,7 +3,7 @@
 
 insert into public.categories (name, slug, subtitle, tag, image_url)
 values
-  ('Home & Living', 'home-living', 'Inflatable loungers & practical home comfort upgrades', 'Trending Picks', '/images/prod-inflatable-sofa.jpg'),
+  ('Home & Living', 'home-living', 'Inflatable loungers & practical home comfort upgrades', 'Trending Picks', '/images/cat-home-living.jpg'),
   ('Car & Utility', 'car-utility', '48V cordless washers & snow-foam car/home sprayers', 'Heavy-Duty Utility', '/images/prod-washer-kit.jpg'),
   ('Hair & Style', 'hair-style', 'Matte black Arabic dial watches & tropical plumeria claw clips', 'Everyday Accessories', '/images/prod-arabic-watch.jpg')
 on conflict (slug) do nothing;
